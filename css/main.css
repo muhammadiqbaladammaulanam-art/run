@@ -243,8 +243,8 @@ html, body {
   position: absolute;
   left: 16%;
   bottom: 0;
-  width: 102px;
-  height: 118px;
+  width: 132px;
+  height: 155px;
   background: transparent;
   display: flex;
   align-items: flex-end;
@@ -281,12 +281,12 @@ html, body {
 }
 
 .player-fallback {
-  width: 72px;
-  height: 92px;
-  border-radius: 20px;
+  width: 90px;
+  height: 118px;
+  border-radius: 22px;
   background: linear-gradient(145deg, var(--accent-blue), #2563EB);
   color: #FFFFFF;
-  font-size: 2rem;
+  font-size: 2.3rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -298,9 +298,9 @@ html, body {
   position: absolute;
   left: 16%;
   bottom: -6px;
-  width: 78px;
-  height: 15px;
-  margin-left: 12px;
+  width: 96px;
+  height: 16px;
+  margin-left: 18px;
   background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0) 75%);
   border-radius: 50%;
   z-index: 11;
@@ -875,13 +875,13 @@ html, body {
   }
 
   .player-wrapper {
-    width: 86px;
-    height: 100px;
+    width: 110px;
+    height: 130px;
   }
 
   .player-shadow {
-    width: 66px;
-    margin-left: 10px;
+    width: 82px;
+    margin-left: 14px;
   }
 
   .hud-bottom {
