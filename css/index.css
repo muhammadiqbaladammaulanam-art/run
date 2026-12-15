@@ -1,0 +1,295 @@
+:root {
+  --bg-dasar: #fffcfb;
+  --senja-pinggir: rgba(217, 95, 89, 0.24);
+  --senja-hangat: rgba(235, 140, 115, 0.16);
+  --merah-utama: #c85250;
+  --merah-gelap: #a63d3b;
+  --merah-lembut: #f9ebeb;
+  --teks-gelap: #2c2222;
+  --teks-redup: #6e5c5c;
+  --garis-halus: rgba(200, 82, 80, 0.18);
+  --bayangan-kartu: 0 22px 48px -12px rgba(166, 61, 59, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-dasar);
+  color: var(--teks-gelap);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 20px;
+}
+
+/* Latar putih dengan gradasi merah senja lembut di pinggir */
+.latar-senja {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 50% 45%, #ffffff 38%, var(--senja-hangat) 75%, var(--senja-pinggir) 100%);
+  box-shadow: inset 0 0 90px rgba(200, 82, 80, 0.22);
+}
+
+.tekstur-halus {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(200, 82, 80, 0.15) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Tombol Mute di sudut kanan atas */
+.tombol-suara {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--garis-halus);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(6px);
+  color: var(--teks-gelap);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(166, 61, 59, 0.08);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tombol-suara:hover {
+  transform: translateY(-2px);
+  border-color: var(--merah-utama);
+  background: #ffffff;
+}
+
+.tombol-suara:active {
+  transform: scale(0.96);
+}
+
+/* Wadah utama responsif */
+.wadah-utama {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Kotak membulat tidak lancip dengan animasi melayang naik-turun */
+.kartu-melayang {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--garis-halus);
+  border-radius: 30px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: var(--bayangan-kartu);
+  animation: melayangHalus 4.2s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+@keyframes melayangHalus {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.lencana-judul {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background-color: var(--merah-lembut);
+  color: var(--merah-utama);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.judul-game {
+  font-size: clamp(1.85rem, 5vw, 2.35rem);
+  font-weight: 800;
+  color: var(--teks-gelap);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.subjudul-game {
+  font-size: 0.95rem;
+  color: var(--teks-redup);
+  line-height: 1.5;
+  margin-bottom: 26px;
+}
+
+.blok-interaksi {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tersembunyi {
+  display: none !important;
+}
+
+.label-input {
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--teks-gelap);
+  margin-bottom: -6px;
+  padding-left: 6px;
+}
+
+.kolom-input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1.5px solid var(--garis-halus);
+  background: #fffafa;
+  font-size: 1rem;
+  color: var(--teks-gelap);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kolom-input:focus {
+  border-color: var(--merah-utama);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(200, 82, 80, 0.12);
+}
+
+.catatan-kecil {
+  font-size: 0.8rem;
+  color: var(--teks-redup);
+  text-align: left;
+  padding-left: 6px;
+  margin-top: -6px;
+}
+
+/* Tombol utama merah senja kalem, membulat, tidak lancip */
+.tombol-utama {
+  width: 100%;
+  padding: 15px 22px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--merah-utama), var(--merah-gelap));
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(200, 82, 80, 0.26);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.tombol-utama:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 26px rgba(200, 82, 80, 0.34);
+  filter: brightness(1.04);
+}
+
+.tombol-utama:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Tampilan pemain lama */
+.kotak-sapaan {
+  background: var(--merah-lembut);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label-sapaan {
+  font-size: 0.85rem;
+  color: var(--teks-redup);
+}
+
+.nama-tersimpan {
+  font-size: 1.35rem;
+  color: var(--merah-gelap);
+  word-break: break-word;
+}
+
+.baris-menu-sekunder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.tombol-sekunder {
+  text-decoration: none;
+  padding: 11px 8px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid var(--garis-halus);
+  color: var(--teks-gelap);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.tombol-sekunder:hover {
+  transform: translateY(-2px);
+  border-color: var(--merah-utama);
+  background: var(--merah-lembut);
+  color: var(--merah-gelap);
+}
+
+.tombol-sekunder:active {
+  transform: scale(0.96);
+}
+
+.tombol-teks {
+  background: none;
+  border: none;
+  color: var(--teks-redup);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px;
+  margin-top: 2px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.18s ease;
+}
+
+.tombol-teks:hover {
+  color: var(--merah-utama);
+}
+
+/* Penyesuaian khusus layar HP kecil */
+@media (max-width: 400px) {
+  .kartu-melayang {
+    padding: 28px 20px;
+    border-radius: 26px;
+  }
+
+  .baris-menu-sekunder {
+    gap: 8px;
+  }
+
+  .tombol-sekunder {
+    font-size: 0.82rem;
+    padding: 10px 6px;
+  }
+}
