@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Pelari - Run to the Star</title>
+  <link rel="stylesheet" href="../css/profil.css">
+</head>
+<body>
+  <div class="latar-senja">
+    <div class="tekstur-halus"></div>
+  </div>
+
+  <!-- Bilah Atas: Kembali & Mute -->
+  <header class="bilah-atas">
+    <a href="../index.html" class="tombol-kembali">← Beranda</a>
+    <button type="button" id="tombol-mute" class="tombol-suara" aria-label="Atur Suara">
+      <span id="ikon-suara">🔊</span>
+      <span id="teks-suara">Suara Aktif</span>
+    </button>
+  </header>
+
+  <main class="wadah-profil">
+    <section class="kartu-profil">
+      <!-- Bagian Foto Profil & Tombol Ganti Foto -->
+      <div class="bagian-foto">
+        <div class="bingkai-foto" id="bingkai-foto">
+          <img id="foto-profil-aktif" src="" alt="Foto Profil" class="gambar-foto tersembunyi">
+          <span id="inisial-foto" class="inisial-foto">M</span>
+        </div>
+        <button type="button" id="tombol-buka-pilih-foto" class="tombol-kecil-merah">
+          Ganti Foto Profil
+        </button>
+      </div>
+
+      <!-- Panel Pilih Foto Profil (Muncul saat tombol diklik) -->
+      <div id="panel-pilih-foto" class="panel-pilih-foto tersembunyi">
+        <p class="judul-panel-foto">Pilih Foto dari Karaktermu:</p>
+        <div id="daftar-pilihan-foto" class="grid-pilihan-foto"></div>
+        <button type="button" id="tombol-tutup-pilih-foto" class="tombol-teks">Tutup Pilihan</button>
+      </div>
+
+      <!-- Info Nama & Deskripsi/Bio -->
+      <div id="tampilan-info-profil" class="info-profil">
+        <h1 id="tampilan-nama" class="nama-pemain">Pemain</h1>
+        <p id="tampilan-bio" class="bio-pemain">Belum ada deskripsi profil. Klik edit untuk menulis bio!</p>
+        <button type="button" id="tombol-mode-edit" class="tombol-sekunder-edit">
+          Edit Nama & Deskripsi
+        </button>
+      </div>
+
+      <!-- Form Edit Nama & Bio -->
+      <form id="form-edit-profil" class="form-edit tersembunyi" autocomplete="off">
+        <div class="grup-input">
+          <label for="input-edit-nama">Nama Pelari</label>
+          <input type="text" id="input-edit-nama" maxlength="16" placeholder="Nama pelarimu...">
+        </div>
+        <div class="grup-input">
+          <label for="input-edit-bio">Deskripsi / Bio Singkat</label>
+          <textarea id="input-edit-bio" rows="3" maxlength="120" placeholder="Tulis motto atau deskripsi singkatmu..."></textarea>
+        </div>
+        <div class="baris-tombol-form">
+          <button type="button" id="tombol-batal-edit" class="tombol-batal">Batal</button>
+          <button type="submit" class="tombol-simpan">Simpan Perubahan</button>
+        </div>
+      </form>
+
+      <!-- Statistik Skor Terbaik & Star -->
+      <div class="grid-statistik">
+        <div class="kotak-stat">
+          <span class="label-stat">Skor Terbaik</span>
+          <strong id="stat-highscore" class="nilai-stat">0</strong>
+        </div>
+        <div class="kotak-stat">
+          <span class="label-stat">Total Star</span>
+          <strong id="stat-star" class="nilai-stat">0 ⭐</strong>
+        </div>
+        <div class="kotak-stat">
+          <span class="label-stat">Karakter Aktif</span>
+          <strong id="stat-aktif" class="nilai-stat">-</strong>
+        </div>
+      </div>
+
+      <!-- Pajangan Karakter yang Dimiliki -->
+      <div class="bagian-pajangan">
+        <div class="kepala-pajangan">
+          <h2>Koleksi Karakter Dimiliki</h2>
+          <span id="hitungan-koleksi" class="lencana-jumlah">1 / 2</span>
+        </div>
+        <div id="wadah-pajangan-karakter" class="grid-pajangan"></div>
+      </div>
+
+      <!-- Navigasi Bawah -->
+      <nav class="navigasi-bawah">
+        <a href="main.html" class="tombol-utama-main">Mulai Bermain</a>
+        <div class="baris-dua-tombol">
+          <a href="toko.html" class="tombol-nav">Buka Toko</a>
+          <a href="karakter.html" class="tombol-nav">Atur Karakter</a>
+        </div>
+      </nav>
+    </section>
+  </main>
+
+  <script src="../js/data-karakter.js"></script>
+  <script src="../js/simpan-lokal.js"></script>
+  <script src="../js/suara-game.js"></script>
+  <script src="../js/profil.js"></script>
+</body>
+</html>

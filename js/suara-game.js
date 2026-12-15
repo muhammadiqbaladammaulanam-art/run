@@ -1,108 +1,158 @@
-// =========================================================================
-// PUSAT PENGATURAN NAMA FILE AUDIO (ISI DI SINI JIKA FILE SUDAH SIAP)
-// Letakkan semua file audio di dalam folder: asset/audio/
-// Biarkan kosong "" jika file audionya belum jadi (aman, tidak akan error)
-// =========================================================================
-const DAFTAR_AUDIO = {
-  bgmMenu: "",      // Contoh: "bgm_menu.mp3" (diputar saat belum main / di menu)
-  bgmMain: "",      // Contoh: "bgm_main.mp3" (diputar saat sedang berlari main)
-  sfxLoncat: "",    // Contoh: "sfx_loncat.mp3" (diputar saat karakter melompat)
-  sfxStar: "",      // Contoh: "sfx_star.mp3" (opsional: saat dapat +1 star)
-  sfxGameOver: ""   // Contoh: "sfx_gameover.mp3" (opsional: saat menabrak rintangan)
-};
+/**
+ * SISTEM AUDIO WEB AUDIO API (TANPA BUTUH FILE MP3 EKSTERNAL)
+ * Tersinkronisasi penuh dengan simpan-lokal.js & tombol mute di semua halaman
+ */
 
-const VOLUME_AUDIO = {
-  bgm: 0.45, // Volume musik latar (0.0 sampai 1.0)
-  sfx: 0.85  // Volume efek suara (0.0 sampai 1.0)
-};
+const AudioCtxGlobal = window.AudioContext || window.webkitAudioContext;
+let ctxAudio = null;
+let audioSudahAktif = false;
+let modeMusikSaatIni = "menu"; // "menu" | "main" | "gameover"
+let langkahNada = 0;
+let timerMusik = null;
+let lompatTerakhirMs = 0;
 
-// Deteksi otomatis jalur folder agar aman dipanggil dari index.html maupun folder html/
-const JALUR_FOLDER_AUDIO = window.location.pathname.includes("/html/")
-  ? "../asset/audio/"
-  : "asset/audio/";
+const NADA_LOBI = [
+  261.63, 329.63, 392.00, 493.88,
+  220.00, 261.63, 329.63, 392.00,
+  174.61, 220.00, 261.63, 329.63,
+  196.00, 246.94, 293.66, 392.00
+];
 
-let pemutarBgm = null;
-let jenisBgmAktif = "";
-
-function ambilPathAudio(namaFile) {
-  if (!namaFile || typeof namaFile !== "string" || namaFile.trim() === "") {
-    return "";
-  }
-  return JALUR_FOLDER_AUDIO + namaFile.trim();
-}
+const NADA_MAIN = [
+  329.63, 392.00, 493.88, 587.33,
+  392.00, 493.88, 587.33, 659.25,
+  293.66, 349.23, 440.00, 523.25,
+  329.63, 392.00, 493.88, 392.00
+];
 
 function cekApakahBisu() {
   if (typeof ambilStatusMute === "function") {
     return ambilStatusMute();
   }
-  return false;
+  return localStorage.getItem("rts_audioMuted") === "true";
 }
 
-// --- PENGELOLA MUSIK LATAR (BGM) ---
-function putarBgm(jenis) {
-  const namaFile = jenis === "main" ? DAFTAR_AUDIO.bgmMain : DAFTAR_AUDIO.bgmMenu;
-  const pathLengkap = ambilPathAudio(namaFile);
-
-  if (jenisBgmAktif === jenis && pemutarBgm && !pemutarBgm.paused) {
-    return;
+function inisialisasiAudio() {
+  if (!AudioCtxGlobal || cekApakahBisu()) return;
+  if (!ctxAudio) {
+    ctxAudio = new AudioCtxGlobal();
   }
+  if (ctxAudio.state === "suspended") {
+    ctxAudio.resume().catch(() => {});
+  }
+  if (!audioSudahAktif) {
+    audioSudahAktif = true;
+    mulaiLoopMusik();
+  }
+}
 
-  hentikanBgm();
-  jenisBgmAktif = jenis;
+function mainkanNadaLembut(frekuensi, durasiDetik, volumePuncak) {
+  if (cekApakahBisu() || !ctxAudio || ctxAudio.state !== "running") return;
 
-  if (!pathLengkap) return;
+  const sekarang = ctxAudio.currentTime;
+  const osc = ctxAudio.createOscillator();
+  const filter = ctxAudio.createBiquadFilter();
+  const gain = ctxAudio.createGain();
 
-  pemutarBgm = new Audio(pathLengkap);
-  pemutarBgm.loop = true;
-  pemutarBgm.volume = VOLUME_AUDIO.bgm;
-  pemutarBgm.muted = cekApakahBisu();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(frekuensi, sekarang);
 
-  pemutarBgm.play().catch(() => {
-    // Mencegah error jika browser menahan autoplay sebelum layar diklik
-  });
+  filter.type = "lowpass";
+  filter.frequency.setValueAtTime(950, sekarang);
+
+  gain.gain.setValueAtTime(0.0001, sekarang);
+  gain.gain.linearRampToValueAtTime(volumePuncak, sekarang + 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001, sekarang + durasiDetik);
+
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctxAudio.destination);
+
+  osc.start(sekarang);
+  osc.stop(sekarang + durasiDetik + 0.05);
+}
+
+function mulaiLoopMusik() {
+  if (timerMusik) clearInterval(timerMusik);
+
+  timerMusik = setInterval(() => {
+    if (cekApakahBisu() || !ctxAudio || ctxAudio.state !== "running") return;
+
+    if (modeMusikSaatIni === "menu") {
+      if (langkahNada % 2 === 0) {
+        const idx = (langkahNada / 2) % NADA_LOBI.length;
+        mainkanNadaLembut(NADA_LOBI[idx], 1.4, 0.045);
+      }
+    } else if (modeMusikSaatIni === "main") {
+      const idx = langkahNada % NADA_MAIN.length;
+      mainkanNadaLembut(NADA_MAIN[idx], 0.75, 0.05);
+    }
+
+    langkahNada++;
+  }, 325);
+}
+
+// --- FUNGSI PUBLIK YANG DIPANGGIL OLEH HALAMAN LAIN ---
+function putarBgm(jenis) {
+  modeMusikSaatIni = jenis === "main" ? "main" : "menu";
+  inisialisasiAudio();
 }
 
 function hentikanBgm() {
-  if (pemutarBgm) {
-    pemutarBgm.pause();
-    pemutarBgm.currentTime = 0;
+  modeMusikSaatIni = "gameover";
+}
+
+function putarSuaraLompat() {
+  inisialisasiAudio();
+  if (cekApakahBisu() || !ctxAudio || ctxAudio.state !== "running") return;
+
+  const sekarang = performance.now();
+  if (sekarang - lompatTerakhirMs < 180) return;
+  lompatTerakhirMs = sekarang;
+
+  const t = ctxAudio.currentTime;
+  const osc = ctxAudio.createOscillator();
+  const gain = ctxAudio.createGain();
+
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(240, t);
+  osc.frequency.exponentialRampToValueAtTime(520, t + 0.14);
+
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.linearRampToValueAtTime(0.09, t + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+
+  osc.connect(gain);
+  gain.connect(ctxAudio.destination);
+
+  osc.start(t);
+  osc.stop(t + 0.2);
+}
+
+function putarSfx(namaKunci) {
+  if (namaKunci === "sfxLoncat") {
+    putarSuaraLompat();
+    return;
+  }
+  inisialisasiAudio();
+  if (cekApakahBisu() || !ctxAudio || ctxAudio.state !== "running") return;
+
+  if (namaKunci === "sfxStar") {
+    mainkanNadaLembut(783.99, 0.25, 0.08);
+  } else if (namaKunci === "sfxGameOver") {
+    mainkanNadaLembut(164.81, 0.6, 0.09);
+  } else if (namaKunci === "sfxSkill") {
+    mainkanNadaLembut(587.33, 0.35, 0.09);
   }
 }
 
-// --- PENGELOLA EFEK SUARA (SFX) ---
-function putarSfx(namaKunci) {
-  if (cekApakahBisu()) return;
-  const namaFile = DAFTAR_AUDIO[namaKunci];
-  const pathLengkap = ambilPathAudio(namaFile);
-  if (!pathLengkap) return;
-
-  const efek = new Audio(pathLengkap);
-  efek.volume = VOLUME_AUDIO.sfx;
-  efek.play().catch(() => {});
-}
-
-// Jalur siap pakai untuk suara skill / voice dialog skor di tahap akhir nanti
-function putarSuaraKustom(namaFile) {
-  if (cekApakahBisu()) return;
-  const pathLengkap = ambilPathAudio(namaFile);
-  if (!pathLengkap) return;
-
-  const suara = new Audio(pathLengkap);
-  suara.volume = VOLUME_AUDIO.sfx;
-  suara.play().catch(() => {});
-}
-
-// --- PENGELOLA MUTE / UNMUTE ---
 function ubahStatusMute(statusBaru) {
   const bisu = typeof simpanStatusMute === "function"
     ? simpanStatusMute(statusBaru)
     : Boolean(statusBaru);
 
-  if (pemutarBgm) {
-    pemutarBgm.muted = bisu;
-    if (!bisu && pemutarBgm.paused && jenisBgmAktif) {
-      pemutarBgm.play().catch(() => {});
-    }
+  if (!bisu) {
+    inisialisasiAudio();
   }
   return bisu;
 }
