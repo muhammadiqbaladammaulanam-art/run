@@ -15,7 +15,7 @@ const DAFTAR_KARAKTER = [
   },
   {
     id: "karakter_2",
-    nama: "Sona",
+    nama: "anos",
     tier: "biasa",
     harga: 100,
     skillId: "skill_sona",
@@ -29,7 +29,7 @@ const DAFTAR_KARAKTER = [
   },
   {
     id: "karakter_3",
-    nama: "Soleh",
+    nama: "Selah",
     tier: "unik",
     harga: 250,
     skillId: "skill_soleh",
