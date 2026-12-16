@@ -1,151 +1,141 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Run to the Star - Arena Bermain</title>
-  <link rel="stylesheet" href="../css/main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Run to the Star — Arena Bermain</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
 </head>
 <body>
-  <!-- Tekstur Butiran Halus -->
-  <div class="grain-overlay" aria-hidden="true"></div>
+    <!-- Tekstur Butiran Halus -->
+    <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- Arena Permainan Utama -->
-  <main class="game-arena" id="game-arena">
-    <!-- Lapisan Bintang Geometris Melayang di Latar -->
-    <div class="bg-stars" id="bg-stars" aria-hidden="true"></div>
+    <!-- Arena Permainan Utama -->
+    <main class="game-arena" id="game-arena">
+        <!-- Lapisan Bintang Geometris Melayang di Latar -->
+        <div class="bg-stars" id="bg-stars" aria-hidden="true"></div>
 
-    <!-- HUD Atas: Profil (Kiri Atas) & Skor/Star/Mute (Kanan Atas) -->
-    <header class="hud-top">
-      <a href="profil.html" class="btn-profile slide-top" id="btn-profile" title="Buka Profil">
-        <div class="profile-avatar">
-          <img id="hud-avatar-img" src="" alt="Karakter Aktif">
-          <span id="hud-avatar-fallback" class="avatar-fallback-hud" style="display:none;">M</span>
-        </div>
-        <div class="profile-info">
-          <span class="profile-name" id="hud-player-name">Pemain</span>
-          <span class="profile-sub">Profil & Rekor</span>
-        </div>
-      </a>
+        <!-- HUD Atas: Profil (Kiri Atas) & Skor/Star (Kanan Atas) -->
+        <header class="hud-top">
+            <a href="profil.html" class="btn-profile slide-top" id="btn-profile" title="Buka Profil">
+                <div class="profile-avatar">
+                    <img id="hud-avatar-img" src="" alt="Karakter Aktif">
+                </div>
+                <div class="profile-info">
+                    <span class="profile-name" id="hud-username">Pemain</span>
+                    <span class="profile-sub">Profil &amp; Rekor</span>
+                </div>
+            </a>
 
-      <div class="hud-stats">
-        <div class="stat-pill stat-score">
-          <span class="stat-label">SKOR</span>
-          <span class="stat-value" id="hud-score">0</span>
+            <div class="hud-stats">
+                <div class="stat-pill stat-score">
+                    <span class="stat-label">SKOR</span>
+                    <span class="stat-value" id="hud-score">0</span>
+                </div>
+                <div class="stat-pill stat-star">
+                    <span class="stat-icon">★</span>
+                    <span class="stat-value" id="hud-star">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Kotak Dialog Skor Tertentu & Notifikasi Skill -->
+        <div class="dialog-box" id="dialog-box" aria-live="polite">
+            <span class="dialog-speaker" id="dialog-speaker">Karakter</span>
+            <p class="dialog-text" id="dialog-text">"Hey kamu jago juga!"</p>
         </div>
-        <div class="stat-pill stat-star">
-          <span class="stat-icon">★</span>
-          <span class="stat-value" id="hud-star">0</span>
+
+        <!-- Petunjuk Mulai (Muncul saat mode Diam / Idle) -->
+        <div class="start-prompt" id="start-prompt">
+            <div class="prompt-badge">TAP LAYAR / TEKAN SPASI UNTUK MULAI &amp; LOMPAT</div>
         </div>
-        <button type="button" id="tombol-mute" class="btn-mute-hud" aria-label="Atur Suara">
-          <span id="ikon-suara">🔊</span>
+
+        <!-- Wadah Objek Permainan (Karakter, Bayangan, Debu, Rintangan) -->
+        <div class="playfield" id="playfield">
+            <!-- Karakter Utama -->
+            <div class="player-wrapper" id="player-wrapper">
+                <img id="player-sprite" class="player-sprite" src="" alt="Karakter">
+            </div>
+
+            <!-- Bayangan Karakter di Lantai -->
+            <div class="player-shadow" id="player-shadow"></div>
+
+            <!-- Wadah Efek Debu Mendarat -->
+            <div class="dust-container" id="dust-container"></div>
+
+            <!-- Wadah Rintangan -->
+            <div class="obstacles-container" id="obstacles-container"></div>
+        </div>
+
+        <!-- Lantai Pijakan (Jalur Pelat Logam Futuristik) -->
+        <div class="ground-track" id="ground-track">
+            <div class="ground-neon-line"></div>
+            <div class="ground-plates" id="ground-plates"></div>
+        </div>
+
+        <!-- Tombol Skill (Muncul dari Kanan ke Tengah Kanan Saat Berlari) -->
+        <button type="button" class="btn-skill slide-right" id="btn-skill" title="Gunakan Skill (P / I)">
+            <div class="skill-icon-wrap">
+                <img id="skill-icon-img" src="" alt="Ikon Skill">
+                <div class="skill-cooldown-overlay" id="skill-cooldown-overlay"></div>
+            </div>
+            <span class="skill-key-hint" id="skill-status-text">PASIF</span>
         </button>
-      </div>
-    </header>
 
-    <!-- Kotak Dialog Skor Tertentu & Notifikasi Skill -->
-    <div class="dialog-box" id="dialog-box" aria-live="polite">
-      <span class="dialog-speaker" id="dialog-speaker">Karakter</span>
-      <p class="dialog-text" id="dialog-text">"Wah, jago juga kamu ya!"</p>
-    </div>
+        <!-- HUD Bawah: Toko & Karakter (Kiri Bawah) -->
+        <nav class="hud-bottom" id="hud-bottom">
+            <div class="hud-bottom-left slide-bottom" id="nav-bottom-left">
+                <a href="toko.html" class="nav-btn nav-toko">
+                    <span class="nav-badge">SHOP</span>
+                    <span class="nav-title">TOKO</span>
+                </a>
+                <a href="karakter.html" class="nav-btn nav-karakter">
+                    <span class="nav-badge">HERO</span>
+                    <span class="nav-title">KARAKTER</span>
+                </a>
+            </div>
+        </nav>
 
-    <!-- Petunjuk Mulai (Muncul saat mode Diam / Idle) -->
-    <div class="start-prompt" id="start-prompt">
-      <div class="prompt-badge">TAP LAYAR / TEKAN SPASI UNTUK MULAI & LOMPAT</div>
-    </div>
+        <!-- Panel Game Over -->
+        <div class="gameover-backdrop" id="gameover-backdrop">
+            <div class="gameover-card">
+                <div class="gameover-header">
+                    <span class="gameover-tag" id="gameover-record-tag">PERMAINAN SELESAI</span>
+                    <h2 class="gameover-title">GAME OVER</h2>
+                </div>
 
-    <!-- Wadah Objek Permainan (Karakter, Bayangan, Debu, Rintangan) -->
-    <div class="playfield" id="playfield">
-      <!-- Karakter Utama -->
-      <div class="player-wrapper" id="player-wrapper">
-        <img id="player-sprite" class="player-sprite" src="" alt="Karakter">
-        <div id="player-fallback" class="player-fallback" style="display:none;">M</div>
-      </div>
+                <div class="gameover-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Skor Ronde</span>
+                        <span class="summary-num" id="go-score">0</span>
+                    </div>
+                    <div class="summary-item highlight-star">
+                        <span class="summary-label">Star Didapat</span>
+                        <span class="summary-num" id="go-star">+0 ★</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Skor Terbaik</span>
+                        <span class="summary-num" id="go-best">0</span>
+                    </div>
+                </div>
 
-      <!-- Bayangan Karakter di Lantai -->
-      <div class="player-shadow" id="player-shadow"></div>
+                <p class="gameover-save-status" id="go-save-status">Tersimpan di perangkat ini</p>
 
-      <!-- Wadah Efek Debu Mendarat -->
-      <div class="dust-container" id="dust-container"></div>
-
-      <!-- Wadah Rintangan -->
-      <div class="obstacles-container" id="obstacles-container"></div>
-    </div>
-
-    <!-- Lantai Pijakan (Jalur Pelat Logam Futuristik) -->
-    <div class="ground-track" id="ground-track">
-      <div class="ground-neon-line"></div>
-      <div class="ground-plates" id="ground-plates"></div>
-    </div>
-
-    <!-- Tombol Skill (Muncul dari Kanan ke Tengah Kanan Saat Berlari) -->
-    <button type="button" class="btn-skill slide-right" id="btn-skill" title="Gunakan Skill (P / I)">
-      <div class="skill-icon-wrap">
-        <img id="skill-icon-img" src="" alt="Ikon Skill">
-        <span id="skill-icon-fallback" class="skill-fallback-text" style="display:none;">⚡</span>
-        <div class="skill-cooldown-overlay" id="skill-cooldown-overlay"></div>
-      </div>
-      <span class="skill-key-hint" id="skill-status-text">PASIF</span>
-    </button>
-
-    <!-- HUD Bawah: Toko & Karakter (Kiri Bawah) + Beranda (Kanan Bawah) -->
-    <nav class="hud-bottom" id="hud-bottom">
-      <div class="hud-bottom-left slide-bottom" id="nav-bottom-left">
-        <a href="toko.html" class="nav-btn nav-toko">
-          <span class="nav-badge">SHOP</span>
-          <span class="nav-title">TOKO</span>
-        </a>
-        <a href="karakter.html" class="nav-btn nav-karakter">
-          <span class="nav-badge">HERO</span>
-          <span class="nav-title">KARAKTER</span>
-        </a>
-      </div>
-
-      <div class="hud-bottom-right slide-bottom" id="nav-bottom-right">
-        <a href="../index.html" class="nav-btn nav-home">
-          <span class="nav-badge">HOME</span>
-          <span class="nav-title">BERANDA</span>
-        </a>
-      </div>
-    </nav>
-
-    <!-- Panel Game Over -->
-    <div class="gameover-backdrop" id="gameover-backdrop">
-      <div class="gameover-card">
-        <div class="gameover-header">
-          <span class="gameover-tag" id="gameover-record-tag">PERMAINAN SELESAI</span>
-          <h2 class="gameover-title">GAME OVER</h2>
+                <div class="gameover-actions">
+                    <button type="button" class="go-btn go-btn-retry" id="btn-retry">MAIN LAGI</button>
+                    <button type="button" class="go-btn go-btn-back" id="btn-back-idle">KEMBALI</button>
+                </div>
+            </div>
         </div>
+    </main>
 
-        <div class="gameover-summary">
-          <div class="summary-item">
-            <span class="summary-label">Skor Ronde</span>
-            <span class="summary-num" id="go-score">0</span>
-          </div>
-          <div class="summary-item highlight-star">
-            <span class="summary-label">Star Didapat</span>
-            <span class="summary-num" id="go-star">+0 ★</span>
-          </div>
-          <div class="summary-item">
-            <span class="summary-label">Skor Terbaik</span>
-            <span class="summary-num" id="go-best">0</span>
-          </div>
-        </div>
-
-        <p class="gameover-save-status" id="go-save-status">Progres otomatis tersimpan secara offline!</p>
-
-        <div class="gameover-actions">
-          <button type="button" class="go-btn go-btn-retry" id="btn-retry">MAIN LAGI</button>
-          <button type="button" class="go-btn go-btn-back" id="btn-back-idle">KEMBALI</button>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <script src="../js/data-karakter.js"></script>
-  <script src="../js/simpan-lokal.js"></script>
-  <script src="../js/suara-game.js"></script>
-  <script src="../js/skill-karakter.js"></script>
-  <script src="../js/main.js"></script>
+    <script src="../js/simpan-lokal.js"></script>
+    <script src="../js/suara-game.js"></script>
+    <script src="../js/data-karakter.js"></script>
+    <script src="../js/skill-karakter.js"></script>
+    <script src="../js/main.js"></script>
 </body>
 </html>

@@ -1,118 +1,122 @@
-const DAFTAR_KARAKTER = [
-  {
-    id: "karakter_1",
-    nama: "Maim",
-    tier: "gratis",
-    harga: 0,
-    skillId: "skill_kosong",
-    cerita: "Pelari pertama yang memulai perjalanan menembus lintasan bintang dengan tekad pantang menyerah.",
-    gambar: {
-      idle: "../asset/gambar/maim-idle.png",
-      lari1: "../asset/gambar/maim-lari1.png",
-      lari2: "../asset/gambar/maim-lari2.png",
-      loncat: "../asset/gambar/maim-loncat.png"
+/**
+ * PUSAT DATA KARAKTER - RUN TO THE STAR
+ */
+
+const DATA_KARAKTER = [
+    {
+        id: 'karakter_1',
+        nama: 'Maim',
+        tier: 'Gratis',
+        harga: 0,
+        cerita: 'Maim adalah remaja 19 tahun yang memiliki kebodohan di atas rata-rata, tapi karena ia sadar diri, ia mulai mencoba mengejar tujuannya dan menjadi salah satu bintang di antara bintang di langit.',
+        skillId: 'skill_maim',
+        pose: {
+            idle: 'asset/gambar/maim-idle.png',
+            lari1: 'asset/gambar/maim-lari-1.png',
+            lari2: 'asset/gambar/maim-lari-2.png',
+            loncat: 'asset/gambar/maim-lompat.png'
+        }
+    },
+    {
+        id: 'karakter_2',
+        nama: 'Anos',
+        tier: 'Spesial',
+        harga: 800,
+        cerita: 'Anos adalah remaja cerdas yang merupakan kebalikan dari sahabatnya, Maim. Anos juga memiliki hati yang baik dan tak pernah sekalipun berpikiran jahat.',
+        skillId: 'skill_anos',
+        pose: {
+            idle: 'asset/gambar/sona.png',
+            lari1: 'asset/gambar/jalansona.png',
+            lari2: 'asset/gambar/jalansona1.png',
+            loncat: 'asset/gambar/loncatsona.png'
+        }
+    },
+    {
+        id: 'karakter_3',
+        nama: 'Hilya',
+        tier: 'Unik',
+        harga: 88,
+        cerita: 'seorang pemimpin dari organisasi seo dan sering kali memenangkan banyak penghargaan dari kecerdasan dan usahanya',
+        skillId: 'skill_hilya',
+        pose: {
+            idle: 'asset/gambar/hilber.png',
+            lari1: 'asset/gambar/jalhil.png',
+            lari2: 'asset/gambar/jalhil1.png',
+            loncat: 'asset/gambar/lomhil.png'
+        }
+    },
+    {
+        id: 'karakter_4',
+        nama: 'rafi setya',
+        tier: 'Langka',
+        harga: 222,
+        cerita: 'rafi remaja yang suka bermain game hingga suatu hari ia ingin membuat game itu sendiri',
+        skillId: 'skill_setya',
+        pose: {
+            idle: 'asset/gambar/rafi1.png',
+            lari1: 'asset/gambar/i.png',
+            lari2: 'asset/gambar/rafi2.png',
+            loncat: 'asset/gambar/rafi3.png'
+        }
+    },
+    {
+        id: 'karakter_5',
+        nama: 'adli',
+        tier: 'Unik',
+        harga: 100,
+        cerita: 'adli ialah remaja yang suka sekali dengan kegiatan hingga waktu untuk bersenag senang ia lupakan',
+        skillId: 'skill_adli',
+        pose: {
+            idle: 'asset/gambar/4.png',
+            lari1: 'asset/gambar/3.png',
+            lari2: 'asset/gambar/3.png',
+            loncat: 'asset/gambar/9.png'
+        }
+    },
+    {
+        id: 'karakter_6',
+        nama: 'laurielle',
+        tier: 'Unik',
+        harga: 118,
+        cerita: 'seorang vtuber yang suka bermain game meski kalah ia tetap senang karena mendapat uang :v',
+        skillId: 'skill_laurielle',
+        pose: {
+            idle: 'asset/gambar/7.png',
+            lari1: 'asset/gambar/2.png',
+            lari2: 'asset/gambar/k.png',
+            loncat: 'asset/gambar/1.png'
+        }
+    },
+    {
+        id: 'karakter_7',
+        nama: 'Dimas',
+        tier: 'Spesial',
+        harga: 333,
+        cerita: 'fans berat dari laurielle mau jadi vtuber tapi dia laki!',
+        skillId: 'skill_dimas',
+        pose: {
+            idle: 'asset/gambar/j.png',
+            lari1: 'asset/gambar/g.png',
+            lari2: 'asset/gambar/d.png',
+            loncat: 'asset/gambar/s.png'
+        }
+    },
+    {
+        id: 'karakter_8',
+        nama: 'Selah',
+        tier: 'Spesial',
+        harga: 333,
+        cerita: 'seorang atlet lari dengan kemampuan fisik yang luar biasa dan banyak omong sih',
+        skillId: 'skill_soleh',
+        pose: {
+            idle: 'asset/gambar/5.png',
+            lari1: 'asset/gambar/8.png',
+            lari2: 'asset/gambar/10.png',
+            loncat: 'asset/gambar/11.png'
+        }
     }
-  },
-  {
-    id: "karakter_2",
-    nama: "anos",
-    tier: "biasa",
-    harga: 100,
-    skillId: "skill_sona",
-    cerita: "Pengumpul bintang yang cermat dan selalu melihat kilau peluang di setiap langkah.",
-    gambar: {
-      idle: "../asset/gambar/sona.png",
-      lari1: "../asset/gambar/sona-lari1.png",
-      lari2: "../asset/gambar/sona-lari2.png",
-      loncat: "../asset/gambar/sona-loncat.png"
-    }
-  },
-  {
-    id: "karakter_3",
-    nama: "Selah",
-    tier: "unik",
-    harga: 250,
-    skillId: "skill_soleh",
-    cerita: "Pelari tangguh yang mampu menerjang berbagai rintangan di depannya dengan kecepatan penuh.",
-    gambar: {
-      idle: "../asset/gambar/soleh-idle.png",
-      lari1: "../asset/gambar/soleh-lari1.png",
-      lari2: "../asset/gambar/soleh-lari2.png",
-      loncat: "../asset/gambar/soleh-loncat.png"
-    }
-  },
-  {
-    id: "karakter_4",
-    nama: "Adli",
-    tier: "unik",
-    harga: 250,
-    skillId: "skill_adli",
-    cerita: "Penjelajah udara yang lincah dan mampu melayang ringan di atas lintasan.",
-    gambar: {
-      idle: "../asset/gambar/adli-idle.png",
-      lari1: "../asset/gambar/adli-lari1.png",
-      lari2: "../asset/gambar/adli-lari2.png",
-      loncat: "../asset/gambar/adli-loncat.png"
-    }
-  },
-  {
-    id: "karakter_5",
-    nama: "Hilya",
-    tier: "langka",
-    harga: 500,
-    skillId: "skill_hilya",
-    cerita: "Penjaga perpustakaan bintang yang menggunakan buku sihir untuk menghancurkan penghalang.",
-    gambar: {
-      idle: "../asset/gambar/hilya-idle.png",
-      lari1: "../asset/gambar/hilya-lari1.png",
-      lari2: "../asset/gambar/hilya-lari2.png",
-      loncat: "../asset/gambar/hilya-loncat.png"
-    }
-  },
-  {
-    id: "karakter_6",
-    nama: "Raka",
-    tier: "langka",
-    harga: 550,
-    skillId: "skill_raka",
-    cerita: "Pelari ritmis yang kekuatannya terus meningkat seiring bertambahnya jarak tempuh.",
-    gambar: {
-      idle: "../asset/gambar/raka-idle.png",
-      lari1: "../asset/gambar/raka-lari1.png",
-      lari2: "../asset/gambar/raka-lari2.png",
-      loncat: "../asset/gambar/raka-loncat.png"
-    }
-  },
-  {
-    id: "karakter_7",
-    nama: "Laurielle",
-    tier: "spesial",
-    harga: 1000,
-    skillId: "skill_laurielle",
-    cerita: "Entitas cahaya ungu dari galaksi jauh yang dapat menembus rintangan bagaikan bayangan.",
-    gambar: {
-      idle: "../asset/gambar/laurielle-idle.png",
-      lari1: "../asset/gambar/laurielle-lari1.png",
-      lari2: "../asset/gambar/laurielle-lari2.png",
-      loncat: "../asset/gambar/laurielle-loncat.png"
-    }
-  },
-  {
-    id: "karakter_8",
-    nama: "Astra",
-    tier: "spesial",
-    harga: 1200,
-    skillId: "skill_astra",
-    cerita: "Sang penguasa konstelasi yang menggandakan perolehan bintang di akhir setiap perjalanan.",
-    gambar: {
-      idle: "../asset/gambar/astra-idle.png",
-      lari1: "../asset/gambar/astra-lari1.png",
-      lari2: "../asset/gambar/astra-lari2.png",
-      loncat: "../asset/gambar/astra-loncat.png"
-    }
-  }
 ];
 
-function ambilKarakterById(idKarakter) {
-  return DAFTAR_KARAKTER.find((k) => k.id === idKarakter) || DAFTAR_KARAKTER[0];
+function ambilKarakterById(id) {
+    return DATA_KARAKTER.find(k => k.id === id) || DATA_KARAKTER[0];
 }

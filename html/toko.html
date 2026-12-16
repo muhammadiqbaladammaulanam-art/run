@@ -1,105 +1,103 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Run to the Star - Toko Karakter</title>
-  <link rel="stylesheet" href="../css/toko.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run to the Star — Toko Karakter</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="../css/toko.css">
 </head>
 <body>
-  <div class="grain-overlay"></div>
-  <div class="bg-orb-red"></div>
-  <div class="bg-orb-blue"></div>
+    <div class="grain-overlay"></div>
+    <div class="bg-orb-red"></div>
+    <div class="bg-orb-blue"></div>
 
-  <!-- TAMPILAN 1: KATALOG TOKO KARAKTER -->
-  <section id="view-shop" class="full-view active">
-    <header class="top-bar">
-      <a href="../index.html" class="btn-back">← Beranda</a>
-      <h1 class="page-title">TOKO KARAKTER</h1>
-      <div class="top-actions">
-        <div class="star-badge">★ <span id="star-balance-main">0</span> Star</div>
-        <button type="button" id="tombol-mute" class="btn-mute" aria-label="Atur Suara">
-          <span id="ikon-suara">🔊</span>
-        </button>
-      </div>
-    </header>
+    <!-- TAMPILAN 1: KATALOG TOKO KARAKTER -->
+    <section id="view-shop" class="full-view active">
+        <header class="top-bar">
+            <a href="main.html" class="btn-back">← Kembali</a>
+            <h1 class="page-title">TOKO KARAKTER</h1>
+            <div class="star-badge">★ <span id="star-balance-main">0</span> Star</div>
+        </header>
 
-    <div class="shop-layout">
-      <aside class="tier-sidebar" id="tier-sidebar">
-        <button type="button" class="tier-btn active" data-tier="semua">Semua</button>
-        <button type="button" class="tier-btn" data-tier="gratis">Gratis</button>
-        <button type="button" class="tier-btn" data-tier="biasa">Biasa</button>
-        <button type="button" class="tier-btn" data-tier="unik">Unik</button>
-        <button type="button" class="tier-btn" data-tier="langka">Langka</button>
-        <button type="button" class="tier-btn" data-tier="spesial">Spesial</button>
-      </aside>
+        <div class="shop-layout">
+            <aside class="tier-sidebar" id="tier-sidebar">
+                <button type="button" class="tier-btn active" data-tier="semua">Semua</button>
+                <button type="button" class="tier-btn" data-tier="gratis">Gratis</button>
+                <button type="button" class="tier-btn" data-tier="biasa">Biasa</button>
+                <button type="button" class="tier-btn" data-tier="unik">Unik</button>
+                <button type="button" class="tier-btn" data-tier="langka">Langka</button>
+                <button type="button" class="tier-btn" data-tier="spesial">Spesial</button>
+            </aside>
 
-      <main class="cards-area">
-        <div id="shop-grid" class="shop-grid">
-          <div class="state-box">Memuat katalog karakter...</div>
+            <main class="cards-area">
+                <div id="shop-grid" class="shop-grid">
+                    <div class="state-box">Memuat katalog karakter...</div>
+                </div>
+            </main>
         </div>
-      </main>
-    </div>
-  </section>
+    </section>
 
-  <!-- TAMPILAN 2: LAYAR DETAIL & PEMBELIAN FULL-VIEW -->
-  <section id="view-detail" class="full-view">
-    <header class="top-bar">
-      <button type="button" id="btn-back-to-shop" class="btn-back">← Kembali</button>
-      <h2 class="page-title">DETAIL KARAKTER</h2>
-      <div class="star-badge">★ <span id="star-balance-detail">0</span> Star</div>
-    </header>
+    <!-- TAMPILAN 2: LAYAR DETAIL & PEMBELIAN FULL-VIEW -->
+    <section id="view-detail" class="full-view">
+        <header class="top-bar">
+            <button type="button" id="btn-back-to-shop" class="btn-back">← Kembali</button>
+            <h2 class="page-title">DETAIL KARAKTER</h2>
+            <div class="star-badge">★ <span id="star-balance-detail">0</span> Star</div>
+        </header>
 
-    <div class="detail-layout">
-      <div class="stage-panel">
-        <div class="stage-box" id="stage-box">
-          <img id="detail-char-img" src="" alt="Pratinjau Karakter">
-          <div id="detail-silver-placeholder" class="detail-silver-placeholder" style="display:none;">
-            <span class="silver-big-icon">?</span>
-            <span class="silver-big-text">GAMBAR BELUM TERSEDIA</span>
-          </div>
-          <div class="stage-floor"></div>
-          <div class="stage-shadow" id="stage-shadow"></div>
+        <div class="detail-layout">
+            <div class="stage-panel">
+                <div class="stage-box" id="stage-box">
+                    <img id="detail-char-img" src="" alt="Pratinjau Karakter">
+                    <div id="detail-silver-placeholder" class="detail-silver-placeholder" style="display:none;">
+                        <span class="silver-big-icon">?</span>
+                        <span class="silver-big-text">GAMBAR BELUM TERSEDIA</span>
+                    </div>
+                    <div class="stage-floor"></div>
+                    <div class="stage-shadow" id="stage-shadow"></div>
+                </div>
+
+                <div class="anim-controls">
+                    <button type="button" class="anim-btn active" data-anim="idle">Diam (Idle)</button>
+                    <button type="button" class="anim-btn" data-anim="lari">Lihat Animasi Lari</button>
+                    <button type="button" class="anim-btn" data-anim="loncat">Loncat</button>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-header">
+                    <span id="detail-tier-badge" class="tier-pill">Tier</span>
+                    <h2 id="detail-char-name" class="detail-name">Nama Karakter</h2>
+                </div>
+
+                <div class="info-card">
+                    <h3 class="info-label">Cerita Karakter</h3>
+                    <p id="detail-char-story" class="info-text">-</p>
+                </div>
+
+                <div class="info-card skill-card">
+                    <div class="skill-top-row">
+                        <h3 class="info-label" id="detail-skill-name">Skill Karakter</h3>
+                        <span id="detail-skill-meta" class="skill-meta">Pasif</span>
+                    </div>
+                    <p id="detail-skill-desc" class="info-text">-</p>
+                </div>
+
+                <div class="buy-area">
+                    <button type="button" id="btn-buy-char" class="btn-buy">Beli Karakter</button>
+                    <p id="buy-feedback" class="buy-feedback"></p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="anim-controls">
-          <button type="button" class="anim-btn active" data-anim="idle">Diam (Idle)</button>
-          <button type="button" class="anim-btn" data-anim="lari">Lihat Animasi Lari</button>
-          <button type="button" class="anim-btn" data-anim="loncat">Loncat</button>
-        </div>
-      </div>
-
-      <div class="info-panel">
-        <div class="info-header">
-          <span id="detail-tier-badge" class="tier-pill">Tier</span>
-          <h2 id="detail-char-name" class="detail-name">Nama Karakter</h2>
-        </div>
-
-        <div class="info-card">
-          <h3 class="info-label">Cerita Karakter</h3>
-          <p id="detail-char-story" class="info-text">-</p>
-        </div>
-
-        <div class="info-card skill-card">
-          <div class="skill-top-row">
-            <h3 class="info-label" id="detail-skill-name">Skill Karakter</h3>
-            <span id="detail-skill-meta" class="skill-meta">Pasif</span>
-          </div>
-          <p id="detail-skill-desc" class="info-text">-</p>
-        </div>
-
-        <div class="buy-area">
-          <button type="button" id="btn-buy-char" class="btn-buy">Beli Karakter</button>
-          <p id="buy-feedback" class="buy-feedback"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script src="../js/data-karakter.js"></script>
-  <script src="../js/simpan-lokal.js"></script>
-  <script src="../js/suara-game.js"></script>
-  <script src="../js/skill-karakter.js"></script>
-  <script src="../js/toko.js"></script>
+    <script src="../js/simpan-lokal.js"></script>
+    <script src="../js/suara-game.js"></script>
+    <script src="../js/data-karakter.js"></script>
+    <script src="../js/skill-karakter.js"></script>
+    <script src="../js/toko.js"></script>
 </body>
 </html>

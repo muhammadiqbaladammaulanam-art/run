@@ -1,235 +1,183 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const KUNCI_BIO = "rts_playerBio";
-  const KUNCI_FOTO_PROFIL = "rts_profileAvatarId";
+document.addEventListener('DOMContentLoaded', () => {
+    const charImgEl = document.getElementById('profil-char-img');
+    const charNameEl = document.getElementById('profil-char-name');
+    const usernameEl = document.getElementById('profil-username');
+    const joinDateEl = document.getElementById('profil-join-date');
+    const rankBadgeEl = document.getElementById('profil-rank-badge');
+    const rankPosEl = document.getElementById('profil-rank-pos');
+    const highScoreEl = document.getElementById('profil-high-score');
+    const starBalanceEl = document.getElementById('profil-star-balance');
+    const koleksiValEl = document.getElementById('profil-koleksi-val');
 
-  // Elemen DOM
-  const tombolMute = document.getElementById("tombol-mute");
-  const ikonSuara = document.getElementById("ikon-suara");
-  const teksSuara = document.getElementById("teks-suara");
+    const btnToggleEdit = document.getElementById('btn-toggle-edit-name');
+    const editNameForm = document.getElementById('edit-name-form');
+    const inputNewUsername = document.getElementById('input-new-username');
+    const btnCancelEdit = document.getElementById('btn-cancel-edit-name');
+    const btnSound = document.getElementById('btn-sound-toggle');
+    const btnResetData = document.getElementById('btn-reset-data');
 
-  const fotoProfilAktif = document.getElementById("foto-profil-aktif");
-  const inisialFoto = document.getElementById("inisial-foto");
-  const tombolBukaPilihFoto = document.getElementById("tombol-buka-pilih-foto");
-  const panelPilihFoto = document.getElementById("panel-pilih-foto");
-  const daftarPilihanFoto = document.getElementById("daftar-pilihan-foto");
-  const tombolTutupPilihFoto = document.getElementById("tombol-tutup-pilih-foto");
-
-  const tampilanInfoProfil = document.getElementById("tampilan-info-profil");
-  const tampilanNama = document.getElementById("tampilan-nama");
-  const tampilanBio = document.getElementById("tampilan-bio");
-  const tombolModeEdit = document.getElementById("tombol-mode-edit");
-
-  const formEditProfil = document.getElementById("form-edit-profil");
-  const inputEditNama = document.getElementById("input-edit-nama");
-  const inputEditBio = document.getElementById("input-edit-bio");
-  const tombolBatalEdit = document.getElementById("tombol-batal-edit");
-
-  const statHighscore = document.getElementById("stat-highscore");
-  const statStar = document.getElementById("stat-star");
-  const statAktif = document.getElementById("stat-aktif");
-  const hitunganKoleksi = document.getElementById("hitungan-koleksi");
-  const wadahPajanganKarakter = document.getElementById("wadah-pajangan-karakter");
-
-  // --- SUARA ---
-  function perbaruiTombolSuara() {
-    const bisu = cekApakahBisu();
-    ikonSuara.textContent = bisu ? "🔇" : "🔊";
-    teksSuara.textContent = bisu ? "Suara Bisu" : "Suara Aktif";
-  }
-
-  perbaruiTombolSuara();
-  if (typeof putarBgm === "function") {
-    putarBgm("menu");
-    document.body.addEventListener("pointerdown", () => putarBgm("menu"), { once: true });
-  }
-
-  tombolMute.addEventListener("click", (e) => {
-    e.stopPropagation();
-    toggleMuteAudio();
-    perbaruiTombolSuara();
-  });
-
-  // --- HELPER DATA KARAKTER ---
-  function cariDataKarakter(id) {
-    if (typeof DAFTAR_KARAKTER === "undefined") return null;
-    return DAFTAR_KARAKTER.find(k => k.id === id) || null;
-  }
-
-  function ambilSumberGambar(karakter) {
-    if (!karakter || !karakter.gambar) return "";
-    return karakter.gambar.profil || karakter.gambar.idle || "";
-  }
-
-  // --- FOTO PROFIL ---
-  function muatFotoProfil() {
-    const idFotoTersimpan = localStorage.getItem(KUNCI_FOTO_PROFIL);
-    const idTarget = idFotoTersimpan && cekSudahDimiliki(idFotoTersimpan)
-      ? idFotoTersimpan
-      : ambilKarakterAktif();
-
-    const dataKar = cariDataKarakter(idTarget);
-    const namaTampil = dataKar ? dataKar.nama : (ambilNamaPemain() || "P");
-    const sumber = ambilSumberGambar(dataKar);
-
-    inisialFoto.textContent = namaTampil.charAt(0).toUpperCase();
-
-    if (sumber) {
-      fotoProfilAktif.src = sumber;
-      fotoProfilAktif.onload = () => {
-        fotoProfilAktif.classList.remove("tersembunyi");
-        inisialFoto.classList.add("tersembunyi");
-      };
-      fotoProfilAktif.onerror = () => {
-        fotoProfilAktif.classList.add("tersembunyi");
-        inisialFoto.classList.remove("tersembunyi");
-      };
-    } else {
-      fotoProfilAktif.classList.add("tersembunyi");
-      inisialFoto.classList.remove("tersembunyi");
+    function normalisasiAssetPath(pathStr) {
+        const clean = String(pathStr || '').trim();
+        if (!clean) return '../asset/gambar/maim-idle.png';
+        if (clean.startsWith('asset/')) return '../' + clean;
+        return clean;
     }
-  }
 
-  function renderPilihanFoto() {
-    daftarPilihanFoto.innerHTML = "";
-    const dimiliki = ambilKarakterDimiliki();
-    const idFotoSekarang = localStorage.getItem(KUNCI_FOTO_PROFIL) || ambilKarakterAktif();
+    function formatAngka(num) {
+        return Number(num || 0).toLocaleString('id-ID');
+    }
 
-    dimiliki.forEach(id => {
-      const kar = cariDataKarakter(id);
-      if (!kar) return;
+    function tentukanGelar(skor) {
+        if (skor >= 10000) return { teks: 'Legenda Bintang', kelas: 'badge-gold' };
+        if (skor >= 5000) return { teks: 'Penjelajah Angkasa', kelas: 'badge-purple' };
+        if (skor >= 2500) return { teks: 'Pengejar Bintang', kelas: 'badge-blue' };
+        if (skor >= 1000) return { teks: 'Pelari Pemula', kelas: 'badge-teal' };
+        return { teks: 'Calon Pelari', kelas: 'badge-slate' };
+    }
 
-      const tombolOpsi = document.createElement("button");
-      tombolOpsi.type = "button";
-      tombolOpsi.className = "opsi-foto-item" + (id === idFotoSekarang ? " terpilih" : "");
+    function hitungPeringkatLokal(skorPemain) {
+        const botSkor = [9500, 7200, 5400, 3800, 2600, 1750, 950, 420];
+        let posisi = 1;
+        for (let i = 0; i < botSkor.length; i++) {
+            if (botSkor[i] > skorPemain) {
+                posisi++;
+            }
+        }
+        return posisi;
+    }
 
-      const thumb = document.createElement("div");
-      thumb.className = "opsi-foto-thumb";
-      thumb.textContent = kar.nama.charAt(0).toUpperCase();
+    function muatDataProfil() {
+        const nama = typeof SimpanLokal !== 'undefined'
+            ? (SimpanLokal.getPlayerName() || 'Pemain')
+            : (localStorage.getItem('playerName') || 'Pemain');
 
-      const sumber = ambilSumberGambar(kar);
-      if (sumber) {
-        const img = document.createElement("img");
-        img.src = sumber;
-        img.alt = kar.nama;
-        img.onload = () => {
-          thumb.textContent = "";
-          thumb.appendChild(img);
-        };
-      }
+        const star = typeof SimpanLokal !== 'undefined'
+            ? SimpanLokal.getStarBalance()
+            : (parseInt(localStorage.getItem('starBalance'), 10) || 0);
 
-      const labelNama = document.createElement("span");
-      labelNama.className = "opsi-foto-nama";
-      labelNama.textContent = kar.nama;
+        const highScore = typeof SimpanLokal !== 'undefined'
+            ? SimpanLokal.getHighScore()
+            : (parseInt(localStorage.getItem('highScore'), 10) || 0);
 
-      tombolOpsi.appendChild(thumb);
-      tombolOpsi.appendChild(labelNama);
+        const idAktif = typeof SimpanLokal !== 'undefined'
+            ? SimpanLokal.getActiveCharacter()
+            : (localStorage.getItem('activeCharacter') || 'karakter_1');
 
-      tombolOpsi.addEventListener("click", () => {
-        localStorage.setItem(KUNCI_FOTO_PROFIL, id);
-        muatFotoProfil();
-        renderPilihanFoto();
-      });
+        const ownedIds = typeof SimpanLokal !== 'undefined'
+            ? SimpanLokal.getOwnedCharacters()
+            : (() => {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem('ownedCharacters'));
+                    return Array.isArray(parsed) && parsed.length > 0 ? parsed : ['karakter_1'];
+                } catch (e) {
+                    return ['karakter_1'];
+                }
+            })();
 
-      daftarPilihanFoto.appendChild(tombolOpsi);
+        let tglGabung = localStorage.getItem('rts_join_date');
+        if (!tglGabung) {
+            const bulanIndo = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            const now = new Date();
+            tglGabung = `${now.getDate()} ${bulanIndo[now.getMonth()]} ${now.getFullYear()}`;
+            try {
+                localStorage.setItem('rts_join_date', tglGabung);
+            } catch (e) {}
+        }
+
+        usernameEl.textContent = nama;
+        joinDateEl.textContent = `Bergabung sejak ${tglGabung}`;
+        highScoreEl.textContent = formatAngka(highScore);
+        starBalanceEl.textContent = `${formatAngka(star)} ★`;
+        rankPosEl.textContent = `#${hitungPeringkatLokal(highScore)}`;
+
+        const gelar = tentukanGelar(highScore);
+        rankBadgeEl.textContent = gelar.teks;
+        rankBadgeEl.className = `rank-badge ${gelar.kelas}`;
+
+        if (typeof ambilKarakterById === 'function') {
+            const karakter = ambilKarakterById(idAktif);
+            charImgEl.src = normalisasiAssetPath(karakter.pose.idle);
+            charNameEl.textContent = karakter.nama;
+        }
+
+        const totalKarakter = (typeof DATA_KARAKTER !== 'undefined' && Array.isArray(DATA_KARAKTER))
+            ? DATA_KARAKTER.length
+            : 8;
+        koleksiValEl.textContent = `${ownedIds.length} / ${totalKarakter}`;
+    }
+
+    function perbaruiTombolSuara() {
+        const isMuted = typeof SimpanLokal !== 'undefined'
+            ? SimpanLokal.getAudioMuted()
+            : (localStorage.getItem('audioMuted') === 'true' || localStorage.getItem('rts_audio_muted') === '1');
+
+        btnSound.textContent = isMuted ? 'Suara Game: Bisu (Mute)' : 'Suara Game: Aktif';
+        btnSound.classList.toggle('muted', isMuted);
+    }
+
+    btnToggleEdit.addEventListener('click', () => {
+        inputNewUsername.value = usernameEl.textContent.trim();
+        editNameForm.style.display = 'flex';
+        inputNewUsername.focus();
     });
-  }
 
-  tombolBukaPilihFoto.addEventListener("click", () => {
-    renderPilihanFoto();
-    panelPilihFoto.classList.toggle("tersembunyi");
-  });
-
-  tombolTutupPilihFoto.addEventListener("click", () => {
-    panelPilihFoto.classList.add("tersembunyi");
-  });
-
-  // --- NAMA & BIO ---
-  function muatNamaDanBio() {
-    const nama = ambilNamaPemain() || "Pemain";
-    const bio = localStorage.getItem(KUNCI_BIO) || "";
-
-    tampilanNama.textContent = nama;
-    tampilanBio.textContent = bio.trim() !== ""
-      ? bio
-      : "Belum ada deskripsi profil. Klik edit untuk menulis bio!";
-  }
-
-  tombolModeEdit.addEventListener("click", () => {
-    inputEditNama.value = ambilNamaPemain() || "Pemain";
-    inputEditBio.value = localStorage.getItem(KUNCI_BIO) || "";
-    tampilanInfoProfil.classList.add("tersembunyi");
-    formEditProfil.classList.remove("tersembunyi");
-    inputEditNama.focus();
-  });
-
-  tombolBatalEdit.addEventListener("click", () => {
-    formEditProfil.classList.add("tersembunyi");
-    tampilanInfoProfil.classList.remove("tersembunyi");
-  });
-
-  formEditProfil.addEventListener("submit", (e) => {
-    e.preventDefault();
-    simpanNamaPemain(inputEditNama.value);
-    localStorage.setItem(KUNCI_BIO, inputEditBio.value.trim());
-    muatNamaDanBio();
-    muatFotoProfil();
-    formEditProfil.classList.add("tersembunyi");
-    tampilanInfoProfil.classList.remove("tersembunyi");
-  });
-
-  // --- STATISTIK & PAJANGAN KOLEKSI ---
-  function muatStatistikDanPajangan() {
-    const dimiliki = ambilKarakterDimiliki();
-    const idAktif = ambilKarakterAktif();
-    const dataAktif = cariDataKarakter(idAktif);
-    const totalSemua = typeof DAFTAR_KARAKTER !== "undefined" ? DAFTAR_KARAKTER.length : dimiliki.length;
-
-    statHighscore.textContent = ambilHighScore();
-    statStar.textContent = `${ambilStar()} ⭐`;
-    statAktif.textContent = dataAktif ? dataAktif.nama : idAktif;
-    hitunganKoleksi.textContent = `${dimiliki.length} / ${totalSemua}`;
-
-    wadahPajanganKarakter.innerHTML = "";
-
-    dimiliki.forEach(id => {
-      const kar = cariDataKarakter(id);
-      if (!kar) return;
-
-      const kartu = document.createElement("div");
-      kartu.className = "kartu-pajangan-item" + (id === idAktif ? " sedang-dipakai" : "");
-
-      const avatar = document.createElement("div");
-      avatar.className = "avatar-pajangan";
-      avatar.textContent = kar.nama.charAt(0).toUpperCase();
-
-      const sumber = ambilSumberGambar(kar);
-      if (sumber) {
-        const img = document.createElement("img");
-        img.src = sumber;
-        img.alt = kar.nama;
-        img.onload = () => {
-          avatar.textContent = "";
-          avatar.appendChild(img);
-        };
-      }
-
-      const nama = document.createElement("div");
-      nama.className = "nama-pajangan";
-      nama.textContent = kar.nama;
-
-      const tier = document.createElement("span");
-      tier.className = "tag-tier";
-      tier.textContent = id === idAktif ? `${kar.tier} • Dipakai` : kar.tier;
-
-      kartu.appendChild(avatar);
-      kartu.appendChild(nama);
-      kartu.appendChild(tier);
-      wadahPajanganKarakter.appendChild(kartu);
+    btnCancelEdit.addEventListener('click', () => {
+        editNameForm.style.display = 'none';
     });
-  }
 
-  // Jalankan semua pemuatan awal
-  muatFotoProfil();
-  muatNamaDanBio();
-  muatStatistikDanPajangan();
+    editNameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const namaBaru = inputNewUsername.value.trim();
+        if (!namaBaru) return;
+
+        if (typeof SimpanLokal !== 'undefined') {
+            SimpanLokal.setPlayerName(namaBaru);
+        } else {
+            try {
+                localStorage.setItem('playerName', namaBaru);
+            } catch (err) {}
+        }
+
+        usernameEl.textContent = namaBaru;
+        editNameForm.style.display = 'none';
+    });
+
+    btnSound.addEventListener('click', () => {
+        const isMuted = typeof SimpanLokal !== 'undefined'
+            ? SimpanLokal.getAudioMuted()
+            : (localStorage.getItem('audioMuted') === 'true' || localStorage.getItem('rts_audio_muted') === '1');
+
+        const statusBaru = !isMuted;
+        if (typeof SimpanLokal !== 'undefined') {
+            SimpanLokal.setAudioMuted(statusBaru);
+        }
+        try {
+            localStorage.setItem('audioMuted', String(statusBaru));
+            localStorage.setItem('rts_audio_muted', statusBaru ? '1' : '0');
+        } catch (e) {}
+
+        perbaruiTombolSuara();
+    });
+
+    btnResetData.addEventListener('click', () => {
+        const yakin = confirm('Yakin ingin menghapus semua progres Star, Skor, dan Karakter yang tersimpan di browser ini?');
+        if (!yakin) return;
+
+        try {
+            localStorage.removeItem('playerName');
+            localStorage.removeItem('starBalance');
+            localStorage.removeItem('highScore');
+            localStorage.removeItem('activeCharacter');
+            localStorage.removeItem('ownedCharacters');
+            localStorage.removeItem('rts_join_date');
+        } catch (e) {}
+
+        window.location.href = '../index.html';
+    });
+
+    muatDataProfil();
+    perbaruiTombolSuara();
 });

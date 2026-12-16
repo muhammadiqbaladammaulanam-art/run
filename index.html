@@ -1,69 +1,126 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Run to the Star</title>
-  <link rel="stylesheet" href="css/index.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run To The Star — Mini Game Edukasi Jurusan TKJ</title>
+    <meta name="description" content="Mini-game interaktif resmi untuk kegiatan promosi jurusan Teknik Komputer dan Jaringan (TKJ) SMK.">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-  <div class="latar-senja">
-    <div class="tekstur-halus"></div>
-    <div class="cahaya-pinggir"></div>
-  </div>
+    <div class="grain-overlay"></div>
 
-  <button type="button" id="tombol-mute" class="tombol-suara" aria-label="Atur Suara">
-    <span id="ikon-suara">🔊</span>
-    <span id="teks-suara">Suara Aktif</span>
-  </button>
+    <!-- Dekorasi Bintang Ringan di Latar -->
+    <div class="bg-decor" aria-hidden="true">
+        <span class="star s1">✦</span>
+        <span class="star s2">✧</span>
+        <span class="star s3">✦</span>
+        <span class="star s4">✧</span>
+        <span class="star s5">✦</span>
+    </div>
 
-  <main class="wadah-utama">
-    <section class="kartu-melayang" id="kartu-masuk">
-      <div class="lencana-judul">EDISI OFFLINE</div>
-      <h1 class="judul-game">Run to the Star</h1>
-      <p class="subjudul-game">Lari, lompat, dan kumpulkan bintang menuju langit senja.</p>
+    <main class="landing-shell">
+        <section class="hero-stage">
 
-      <!-- TAMPILAN 1: PEMAIN BARU (BELUM PUNYA NAMA) -->
-      <form id="form-nama-baru" class="blok-interaksi tersembunyi" autocomplete="off">
-        <label for="input-nama" class="label-input">Siapa nama pelarimu?</label>
-        <input 
-          type="text" 
-          id="input-nama" 
-          class="kolom-input" 
-          placeholder="Ketik namamu di sini..." 
-          maxlength="16"
-        >
-        <p class="catatan-kecil">Kosongkan jika ingin memakai nama bawaan "Pemain".</p>
-        <button type="submit" class="tombol-utama">Mulai Petualangan</button>
-      </form>
+            <!-- ================= AREA GAMBAR KARAKTER UTAMA (ATAS) ================= -->
+            <div class="character-showcase">
+                <div class="character-aura"></div>
+                <div class="character-frame">
+                    <img
+                        id="landing-char-img"
+                        src="asset/gambar/maim-idle.png"
+                        alt="Karakter Utama Run To The Star"
+                        class="character-img"
+                    >
 
-      <!-- TAMPILAN 2: PEMAIN LAMA (NAMA SUDAH TERSIMPAN) -->
-      <div id="panel-pemain-lama" class="blok-interaksi tersembunyi">
-        <div class="kotak-sapaan">
-          <span class="label-sapaan">Selamat datang kembali,</span>
-          <strong id="tampilan-nama-pemain" class="nama-tersimpan">Pemain</strong>
-        </div>
+                    <!-- Tampilan Cadangan Otomatis Jika Gambar Belum Tersedia -->
+                    <div id="char-fallback" class="character-fallback" style="display: none;">
+                        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#3B82C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <span>KARAKTER SIAP</span>
+                    </div>
+                </div>
+                <div class="character-floor-shadow"></div>
+            </div>
 
-        <button type="button" id="tombol-lanjut-main" class="tombol-utama">
-          Mulai Bermain
-        </button>
+            <!-- Lencana Identitas Promosi Sekolah -->
+            <div class="promo-pill">
+                <span class="pill-dot"></span>
+                <span>run to the star from TKJ • SMK BM</span>
+            </div>
 
-        <div class="baris-menu-sekunder">
-          <a href="html/karakter.html" class="tombol-sekunder">Karakter</a>
-          <a href="html/toko.html" class="tombol-sekunder">Toko</a>
-          <a href="html/profil.html" class="tombol-sekunder">Profil</a>
-        </div>
+            <!-- Judul Game -->
+            <h1 class="game-title">
+                RUN TO THE <span class="title-accent">STAR</span>
+            </h1>
 
-        <button type="button" id="tombol-ganti-nama" class="tombol-teks">
-          Ganti Nama Pelari
-        </button>
-      </div>
-    </section>
-  </main>
+            <!-- Deskripsi Singkat -->
+            <p class="game-desc">
+                Uji kecepatan refleks dan raih bintang tertinggi! Mini-game arcade khusus untuk mengenalkan keseruan dunia teknologi dan jaringan kepada siswa SMP.
+            </p>
 
-  <script src="js/data-karakter.js"></script>
-  <script src="js/simpan-lokal.js"></script>
-  <script src="js/suara-game.js"></script>
-  <script src="js/index.js"></script>
+            <!-- KONDISI 1: FORM INPUT USERNAME (BELUM PUNYA NAMA) -->
+            <form id="username-form" class="username-box" style="display: none;" autocomplete="off">
+                <label for="input-player-name" class="username-label">Buat Username Pemain</label>
+                <div class="username-row">
+                    <input
+                        type="text"
+                        id="input-player-name"
+                        class="username-input"
+                        placeholder="Masukkan nama kamu..."
+                        maxlength="20"
+                        required
+                    >
+                    <button type="submit" class="btn-start" id="btn-save-start">
+                        <span class="btn-start-text">MULAI GAME</span>
+                        <span class="btn-start-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                <p id="username-error" class="username-error" aria-live="polite"></p>
+            </form>
+
+            <!-- KONDISI 2: TOMBOL LANGSUNG KE GAME (SUDAH PUNYA NAMA) -->
+            <div id="returning-player-box" class="cta-group" style="display: none;">
+                <p class="welcome-tag">Halo, <strong id="display-player-name">Pemain</strong>!</p>
+                <a href="html/main.html" class="btn-start" id="btn-start">
+                    <span class="btn-start-text">LANJUT BERMAIN</span>
+                    <span class="btn-start-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </span>
+                </a>
+            </div>
+
+            <!-- Kartu Info Singkat Asimetris -->
+            <div class="info-strip">
+                <div class="info-chip">
+                    <span class="chip-tag">KONTROL</span>
+                    <span class="chip-val">Tap Layar / Spasi</span>
+                </div>
+                <div class="info-chip chip-offset">
+                    <span class="chip-tag">MISI</span>
+                    <span class="chip-val">Kumpulkan Star &amp; Buka Karakter</span>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="landing-footer">
+            <span>Karya Siswa Jurusan Teknik Komputer &amp; Jaringan (TKJ) • Gratis &amp; Tanpa Iklan. dev:iqbal</span>
+        </footer>
+    </main>
+
+    <script src="js/simpan-lokal.js"></script>
+    <script src="js/data-karakter.js"></script>
+    <script src="js/index.js"></script>
 </body>
 </html>
