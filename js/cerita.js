@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const STORAGE_KEY_CERITA = 'runToTheStar_completedChapters';
-
     // Layar-layar utama
     const screenMap = document.getElementById('screen-map');
     const screenCutscene = document.getElementById('screen-cutscene');
@@ -78,8 +76,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function ambilDaftarChapterSelesai() {
+        if (typeof ambilChapterSelesai === 'function') {
+            return ambilChapterSelesai();
+        }
         try {
-            const raw = localStorage.getItem(STORAGE_KEY_CERITA);
+            const raw = localStorage.getItem('rts_completedChapters');
             const parsed = JSON.parse(raw);
             return Array.isArray(parsed) ? parsed : [];
         } catch (e) {
@@ -88,11 +89,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function tandaiChapterSelesai(chapterId) {
+        if (typeof simpanChapterSelesai === 'function') {
+            simpanChapterSelesai(chapterId);
+            return;
+        }
         const daftar = ambilDaftarChapterSelesai();
         if (!daftar.includes(chapterId)) {
             daftar.push(chapterId);
             try {
-                localStorage.setItem(STORAGE_KEY_CERITA, JSON.stringify(daftar));
+                localStorage.setItem('rts_completedChapters', JSON.stringify(daftar));
             } catch (e) {}
         }
     }
@@ -113,7 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let chapterAktif = null;
     let indexChapterAktif = 0;
 
-    // Fitur geser/drag peta menggunakan mouse di PC/laptop maupun jari di HP
     let sedangDragPeta = false;
     let awalDragX = 0;
     let scrollAwalPeta = 0;
@@ -155,7 +159,6 @@ document.addEventListener('DOMContentLoaded', () => {
         mapProgressText.textContent = `${jumlahSelesai} / ${total}`;
         nodesContainer.innerHTML = '';
 
-        // Pola ketinggian naik-turun berkelok agar terasa berpindah tempat dari titik A ke B
         const polaTinggiY = [235, 115, 255, 135, 210, 105];
         const jarakX = 225;
         const paddingAwalX = 135;
@@ -163,7 +166,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         nodesContainer.style.width = `${lebarTotalKanvas}px`;
 
-        // Buat garis jalur lintasan penghubung antar titik chapter
         const svgNS = 'http://w3.org';
         const svg = document.createElementNS(svgNS, 'svg');
         svg.setAttribute('class', 'chapter-path-svg');
@@ -267,7 +269,6 @@ document.addEventListener('DOMContentLoaded', () => {
             ? String(baris.gambarKanan).trim()
             : (posisiBicara === 'kanan' ? String(baris.gambar || '../asset/gambar/hilya-idle.png').trim() : '');
 
-        // Atur slot karakter kiri
         if (srcKiri) {
             vnImgLeft.src = normalisasiAssetPath(srcKiri);
             vnSlotLeft.classList.remove('hidden');
@@ -278,7 +279,6 @@ document.addEventListener('DOMContentLoaded', () => {
             vnSlotLeft.classList.remove('is-speaking', 'is-dimmed');
         }
 
-        // Atur slot karakter kanan
         if (srcKanan) {
             vnImgRight.src = normalisasiAssetPath(srcKanan);
             vnSlotRight.classList.remove('hidden');
@@ -395,16 +395,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================================
-    // BAGIAN C: ARENA LARI MISI (PAKAI KARAKTER AKTIF PEMAIN)
+    // BAGIAN C: ARENA LARI MISI (TERSAMBUNG KE ambilKarakterAktif)
     // =========================================================
-    const idKarakterDipakai = typeof SimpanLokal !== 'undefined'
-        ? SimpanLokal.getActiveCharacter()
-        : (localStorage.getItem('activeCharacter') || 'karakter_1');
+    const idKarakterDipakai = typeof ambilKarakterAktif === 'function'
+        ? ambilKarakterAktif()
+        : (localStorage.getItem('rts_activeCharacter') || 'maim');
 
     const karakterDipakai = typeof ambilKarakterById === 'function'
         ? ambilKarakterById(idKarakterDipakai)
         : {
-            id: 'karakter_1',
+            id: 'maim',
             nama: 'Maim',
             skillId: 'skill_kosong',
             pose: {

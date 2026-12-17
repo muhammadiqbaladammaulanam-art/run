@@ -148,6 +148,326 @@ const DAFTAR_CHAPTER = [
         deskripsiSelesai: 'rencana awal?'
     },
 
+        {
+        id: 'chapter_3',
+        nomor: 3,
+        judul: 'coming soon',
+        targetSkor: 1000000000,
+
+        latarAwal: '',
+        latarTujuan: '',
+
+        dialogAwal: [
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'gimana?, jadi kemana kita?'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya kemana lagi kalau ga ke selah.'
+            },
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'lagian ga mendung juga ayo'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya ayo aja sih aku ikut.'
+            }
+        ],
+
+        judulMisi: 'rencana awal',
+        deskripsiMisi: 'Capai skor 800 untuk sampai ke selah.',
+
+        dialogPenutup: [
+            {
+                pembicara: 'Maim',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/maim-idle.png',
+                gambarKanan: '../asset/gambar/sona.png',
+                teks: 'selah!, gimana udah ada rencana tempat untuk hal itu?'
+            },
+            {
+                pembicara: 'selah',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'ya sudah ada sih tapi liat dulu jadi atau ndaknya'
+            }
+        ],
+
+        judulSelesai: 'Chapter 2 Selesai!',
+        deskripsiSelesai: 'rencana awal?'
+    },
+
+        {
+        id: 'chapter_4',
+        nomor: 4,
+        judul: 'rencana terselubung',
+        targetSkor: 800,
+
+        latarAwal: '',
+        latarTujuan: '',
+
+        dialogAwal: [
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'gimana?, jadi kemana kita?'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya kemana lagi kalau ga ke selah.'
+            },
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'lagian ga mendung juga ayo'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya ayo aja sih aku ikut.'
+            }
+        ],
+
+        judulMisi: 'rencana awal',
+        deskripsiMisi: 'Capai skor 800 untuk sampai ke selah.',
+
+        dialogPenutup: [
+            {
+                pembicara: 'Maim',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/maim-idle.png',
+                gambarKanan: '../asset/gambar/sona.png',
+                teks: 'selah!, gimana udah ada rencana tempat untuk hal itu?'
+            },
+            {
+                pembicara: 'selah',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'ya sudah ada sih tapi liat dulu jadi atau ndaknya'
+            }
+        ],
+
+        judulSelesai: 'Chapter 2 Selesai!',
+        deskripsiSelesai: 'rencana awal?'
+    },
+
+        {
+        id: 'chapter_5',
+        nomor: 5,
+        judul: 'coming soon',
+        targetSkor: 1000000000,
+
+        latarAwal: '',
+        latarTujuan: '',
+
+        dialogAwal: [
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'gimana?, jadi kemana kita?'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya kemana lagi kalau ga ke selah.'
+            },
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'lagian ga mendung juga ayo'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya ayo aja sih aku ikut.'
+            }
+        ],
+
+        judulMisi: 'rencana awal',
+        deskripsiMisi: 'Capai skor 800 untuk sampai ke selah.',
+
+        dialogPenutup: [
+            {
+                pembicara: 'Maim',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/maim-idle.png',
+                gambarKanan: '../asset/gambar/sona.png',
+                teks: 'selah!, gimana udah ada rencana tempat untuk hal itu?'
+            },
+            {
+                pembicara: 'selah',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'ya sudah ada sih tapi liat dulu jadi atau ndaknya'
+            }
+        ],
+
+        judulSelesai: 'Chapter 2 Selesai!',
+        deskripsiSelesai: 'rencana awal?'
+    },
+
+        {
+        id: 'chapter_6',
+        nomor: 6,
+        judul: 'rencana terselubung',
+        targetSkor: 800,
+
+        latarAwal: '',
+        latarTujuan: '',
+
+        dialogAwal: [
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'gimana?, jadi kemana kita?'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya kemana lagi kalau ga ke selah.'
+            },
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'lagian ga mendung juga ayo'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya ayo aja sih aku ikut.'
+            }
+        ],
+
+        judulMisi: 'rencana awal',
+        deskripsiMisi: 'Capai skor 800 untuk sampai ke selah.',
+
+        dialogPenutup: [
+            {
+                pembicara: 'Maim',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/maim-idle.png',
+                gambarKanan: '../asset/gambar/sona.png',
+                teks: 'selah!, gimana udah ada rencana tempat untuk hal itu?'
+            },
+            {
+                pembicara: 'selah',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'ya sudah ada sih tapi liat dulu jadi atau ndaknya'
+            }
+        ],
+
+        judulSelesai: 'Chapter 2 Selesai!',
+        deskripsiSelesai: 'rencana awal?'
+    },
+
+        {
+        id: 'chapter_7',
+        nomor: 7,
+        judul: 'rencana terselubung',
+        targetSkor: 800,
+
+        latarAwal: '',
+        latarTujuan: '',
+
+        dialogAwal: [
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'gimana?, jadi kemana kita?'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya kemana lagi kalau ga ke selah.'
+            },
+            {
+                pembicara: 'anos',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'lagian ga mendung juga ayo'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya ayo aja sih aku ikut.'
+            }
+        ],
+
+        judulMisi: 'rencana awal',
+        deskripsiMisi: 'Capai skor 800 untuk sampai ke selah.',
+
+        dialogPenutup: [
+            {
+                pembicara: 'Maim',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/maim-idle.png',
+                gambarKanan: '../asset/gambar/sona.png',
+                teks: 'selah!, gimana udah ada rencana tempat untuk hal itu?'
+            },
+            {
+                pembicara: 'selah',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'ya sudah ada sih tapi liat dulu jadi atau ndaknya'
+            }
+        ],
+
+        judulSelesai: 'Chapter 2 Selesai!',
+        deskripsiSelesai: 'rencana awal?'
+    },
+
     // =====================================================================
     // TEMPLATE LENGKAP UNTUK MENAMBAH CHAPTER 2 DAN SETERUSNYA
     // Cara pakai: hapus tanda /* dan */ di bawah, lalu ubah isinya sesuai cerita

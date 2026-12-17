@@ -4,7 +4,8 @@ const KUNCI_PENYIMPANAN = {
   SKOR_TERTINGGI: "rts_highScore",
   KARAKTER_DIMILIKI: "rts_ownedCharacters",
   KARAKTER_AKTIF: "rts_activeCharacter",
-  STATUS_MUTE: "rts_audioMuted"
+  STATUS_MUTE: "rts_audioMuted",
+  CHAPTER_SELESAI: "rts_completedChapters"
 };
 
 function ambilDaftarBawaanAwal() {
@@ -58,6 +59,10 @@ function inisialisasiDataLokal() {
 
   if (localStorage.getItem(KUNCI_PENYIMPANAN.STATUS_MUTE) === null) {
     localStorage.setItem(KUNCI_PENYIMPANAN.STATUS_MUTE, "false");
+  }
+
+  if (localStorage.getItem(KUNCI_PENYIMPANAN.CHAPTER_SELESAI) === null) {
+    localStorage.setItem(KUNCI_PENYIMPANAN.CHAPTER_SELESAI, JSON.stringify([]));
   }
 }
 
@@ -160,6 +165,30 @@ function simpanStatusMute(statusBoolean) {
   const nilai = Boolean(statusBoolean);
   localStorage.setItem(KUNCI_PENYIMPANAN.STATUS_MUTE, String(nilai));
   return nilai;
+}
+
+// --- PENGELOLA PROGRES CERITA (CHAPTER SELESAI) ---
+function ambilChapterSelesai() {
+  try {
+    const data = JSON.parse(localStorage.getItem(KUNCI_PENYIMPANAN.CHAPTER_SELESAI));
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function cekChapterSelesai(idChapter) {
+  return ambilChapterSelesai().includes(idChapter);
+}
+
+function simpanChapterSelesai(idChapter) {
+  if (!idChapter) return false;
+  const daftar = ambilChapterSelesai();
+  if (!daftar.includes(idChapter)) {
+    daftar.push(idChapter);
+    localStorage.setItem(KUNCI_PENYIMPANAN.CHAPTER_SELESAI, JSON.stringify(daftar));
+  }
+  return true;
 }
 
 inisialisasiDataLokal();

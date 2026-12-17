@@ -10,31 +10,37 @@ document.addEventListener('DOMContentLoaded', () => {
         return clean;
     }
 
-    const namaPemain = typeof SimpanLokal !== 'undefined'
-        ? (SimpanLokal.getPlayerName() || 'Pemain')
-        : (localStorage.getItem('playerName') || 'Pemain');
+    const namaPemain = (typeof ambilNamaPemain === 'function' && ambilNamaPemain())
+        || localStorage.getItem('rts_playerName')
+        || localStorage.getItem('playerName')
+        || 'Pemain';
 
-    const skorPemain = typeof SimpanLokal !== 'undefined'
-        ? SimpanLokal.getHighScore()
-        : (parseInt(localStorage.getItem('highScore'), 10) || 0);
+    const skorBaru = typeof ambilHighScore === 'function'
+        ? ambilHighScore()
+        : (parseInt(localStorage.getItem('rts_highScore'), 10) || 0);
+    const skorLama = parseInt(localStorage.getItem('highScore'), 10) || 0;
+    const skorPemain = Math.max(skorBaru, skorLama);
 
-    const idKarakterAktif = typeof SimpanLokal !== 'undefined'
-        ? SimpanLokal.getActiveCharacter()
-        : (localStorage.getItem('activeCharacter') || 'karakter_1');
+    const idKarakterAktif = (typeof ambilKarakterAktif === 'function' && ambilKarakterAktif())
+        || localStorage.getItem('rts_activeCharacter')
+        || localStorage.getItem('activeCharacter')
+        || 'maim';
 
     if (playerBestScoreEl) {
         playerBestScoreEl.textContent = skorPemain.toLocaleString('id-ID');
     }
 
-    // Ambil seluruh daftar karakter yang ada di data-karakter.js
     let daftarSemuaKarakter = [];
-    if (typeof DATA_KARAKTER !== 'undefined') {
+    if (typeof DAFTAR_KARAKTER !== 'undefined') {
+        daftarSemuaKarakter = Array.isArray(DAFTAR_KARAKTER)
+            ? DAFTAR_KARAKTER
+            : Object.values(DAFTAR_KARAKTER);
+    } else if (typeof DATA_KARAKTER !== 'undefined') {
         daftarSemuaKarakter = Array.isArray(DATA_KARAKTER)
             ? DATA_KARAKTER
             : Object.values(DATA_KARAKTER);
     }
 
-    // Patokan skor khusus sesuai urutan yang ditetapkan
     const SKOR_KHUSUS_NAMA = {
         maim: 11000,
         hilya: 9000,
@@ -86,50 +92,51 @@ document.addEventListener('DOMContentLoaded', () => {
         isPlayer: true
     });
 
-    // Urutkan dari skor tertinggi ke terendah (jika seri, pemain berada di atas)
     peserta.sort((a, b) => {
         if (b.skor !== a.skor) return b.skor - a.skor;
         return a.isPlayer ? -1 : 1;
     });
 
-    // Render Podium 3 Besar
     const tigaBesar = peserta.slice(0, 3);
-    podiumContainer.innerHTML = tigaBesar.map((item, idx) => {
-        const posisi = idx + 1;
-        return `
-            <article class="podium-card rank-${posisi} ${item.isPlayer ? 'is-player' : ''}">
-                <span class="podium-badge">#${posisi}${item.isPlayer ? ' • KAMU' : ''}</span>
-                <div class="podium-avatar">
-                    <img src="${item.avatar}" alt="${item.nama}">
-                </div>
-                <h2 class="podium-name">${item.nama}</h2>
-                <p class="podium-sub">${item.keterangan}</p>
-                <div class="podium-score">${item.skor.toLocaleString('id-ID')}</div>
-            </article>
-        `;
-    }).join('');
-
-    // Render Seluruh Baris Peringkat
-    leaderboardList.innerHTML = peserta.map((item, idx) => {
-        const posisi = idx + 1;
-        const kelasTop = posisi <= 3 ? `top-${posisi}` : '';
-        return `
-            <div class="rank-row ${kelasTop} ${item.isPlayer ? 'is-player' : ''}">
-                <div class="row-left">
-                    <span class="row-number">${posisi}</span>
-                    <div class="row-avatar">
+    if (podiumContainer) {
+        podiumContainer.innerHTML = tigaBesar.map((item, idx) => {
+            const posisi = idx + 1;
+            return `
+                <article class="podium-card rank-${posisi} ${item.isPlayer ? 'is-player' : ''}">
+                    <span class="podium-badge">#${posisi}${item.isPlayer ? ' • KAMU' : ''}</span>
+                    <div class="podium-avatar">
                         <img src="${item.avatar}" alt="${item.nama}">
                     </div>
-                    <div class="row-info">
-                        <div class="row-name-wrap">
-                            <span class="row-name">${item.nama}</span>
-                            ${item.isPlayer ? '<span class="tag-you">KAMU</span>' : ''}
+                    <h2 class="podium-name">${item.nama}</h2>
+                    <p class="podium-sub">${item.keterangan}</p>
+                    <div class="podium-score">${item.skor.toLocaleString('id-ID')}</div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    if (leaderboardList) {
+        leaderboardList.innerHTML = peserta.map((item, idx) => {
+            const posisi = idx + 1;
+            const kelasTop = posisi <= 3 ? `top-${posisi}` : '';
+            return `
+                <div class="rank-row ${kelasTop} ${item.isPlayer ? 'is-player' : ''}">
+                    <div class="row-left">
+                        <span class="row-number">${posisi}</span>
+                        <div class="row-avatar">
+                            <img src="${item.avatar}" alt="${item.nama}">
                         </div>
-                        <span class="row-desc">${item.keterangan}</span>
+                        <div class="row-info">
+                            <div class="row-name-wrap">
+                                <span class="row-name">${item.nama}</span>
+                                ${item.isPlayer ? '<span class="tag-you">KAMU</span>' : ''}
+                            </div>
+                            <span class="row-desc">${item.keterangan}</span>
+                        </div>
                     </div>
+                    <span class="row-score">${item.skor.toLocaleString('id-ID')}</span>
                 </div>
-                <span class="row-score">${item.skor.toLocaleString('id-ID')}</span>
-            </div>
-        `;
-    }).join('');
+            `;
+        }).join('');
+    }
 });
