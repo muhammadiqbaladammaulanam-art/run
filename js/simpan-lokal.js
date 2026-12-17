@@ -8,36 +8,57 @@ const KUNCI_PENYIMPANAN = {
   CHAPTER_SELESAI: "rts_completedChapters"
 };
 
-function ambilDaftarBawaanAwal() {
-  if (typeof DAFTAR_KARAKTER === "undefined" || !Array.isArray(DAFTAR_KARAKTER)) {
-    return ["maim"];
+function ambilSumberDaftarKarakter() {
+  if (typeof DATA_KARAKTER !== "undefined" && Array.isArray(DATA_KARAKTER)) {
+    return DATA_KARAKTER;
   }
-  const bawaan = DAFTAR_KARAKTER.filter(k => k.bawaanAwal === true).map(k => k.id);
-  return bawaan.length > 0 ? bawaan : [DAFTAR_KARAKTER[0].id];
+  if (typeof DAFTAR_KARAKTER !== "undefined" && Array.isArray(DAFTAR_KARAKTER)) {
+    return DAFTAR_KARAKTER;
+  }
+  return [];
+}
+
+function ambilDaftarBawaanAwal() {
+  const sumber = ambilSumberDaftarKarakter();
+  if (sumber.length === 0) {
+    return ["karakter_1"];
+  }
+  const bawaan = sumber
+    .filter(k => k.bawaanAwal === true || Number(k.harga) === 0)
+    .map(k => k.id);
+  return bawaan.length > 0 ? bawaan : [sumber[0].id];
 }
 
 function inisialisasiDataLokal() {
   const daftarBawaan = ambilDaftarBawaanAwal();
 
   if (localStorage.getItem(KUNCI_PENYIMPANAN.NAMA_PEMAIN) === null) {
-    localStorage.setItem(KUNCI_PENYIMPANAN.NAMA_PEMAIN, "");
+    const namaLama = localStorage.getItem("playerName") || "";
+    localStorage.setItem(KUNCI_PENYIMPANAN.NAMA_PEMAIN, namaLama);
   }
 
   if (localStorage.getItem(KUNCI_PENYIMPANAN.SALDO_STAR) === null || isNaN(Number(localStorage.getItem(KUNCI_PENYIMPANAN.SALDO_STAR)))) {
-    localStorage.setItem(KUNCI_PENYIMPANAN.SALDO_STAR, "0");
+    const starLama = parseInt(localStorage.getItem("starBalance"), 10);
+    localStorage.setItem(KUNCI_PENYIMPANAN.SALDO_STAR, String(!isNaN(starLama) && starLama > 0 ? starLama : 0));
   }
 
   if (localStorage.getItem(KUNCI_PENYIMPANAN.SKOR_TERTINGGI) === null || isNaN(Number(localStorage.getItem(KUNCI_PENYIMPANAN.SKOR_TERTINGGI)))) {
-    localStorage.setItem(KUNCI_PENYIMPANAN.SKOR_TERTINGGI, "0");
+    const skorLama = parseInt(localStorage.getItem("highScore"), 10);
+    localStorage.setItem(KUNCI_PENYIMPANAN.SKOR_TERTINGGI, String(!isNaN(skorLama) && skorLama > 0 ? skorLama : 0));
   }
 
   let dimiliki = [];
   try {
-    const mentah = localStorage.getItem(KUNCI_PENYIMPANAN.KARAKTER_DIMILIKI);
+    const mentah = localStorage.getItem(KUNCI_PENYIMPANAN.KARAKTER_DIMILIKI) || localStorage.getItem("ownedCharacters");
     dimiliki = mentah ? JSON.parse(mentah) : [];
     if (!Array.isArray(dimiliki)) dimiliki = [];
   } catch (e) {
     dimiliki = [];
+  }
+
+  if (dimiliki.includes("maim") && !dimiliki.includes("karakter_1")) {
+    dimiliki = dimiliki.filter(id => id !== "maim");
+    dimiliki.unshift("karakter_1");
   }
 
   let adaPerubahan = false;
@@ -52,10 +73,15 @@ function inisialisasiDataLokal() {
     localStorage.setItem(KUNCI_PENYIMPANAN.KARAKTER_DIMILIKI, JSON.stringify(dimiliki));
   }
 
-  const aktifSekarang = localStorage.getItem(KUNCI_PENYIMPANAN.KARAKTER_AKTIF);
-  if (!aktifSekarang || !dimiliki.includes(aktifSekarang)) {
-    localStorage.setItem(KUNCI_PENYIMPANAN.KARAKTER_AKTIF, dimiliki[0]);
+  const aktifLama = localStorage.getItem("activeCharacter");
+  let aktifSekarang = localStorage.getItem(KUNCI_PENYIMPANAN.KARAKTER_AKTIF);
+  if ((!aktifSekarang || aktifSekarang === "maim") && aktifLama && aktifLama !== "maim") {
+    aktifSekarang = aktifLama;
   }
+  if (!aktifSekarang || aktifSekarang === "maim") {
+    aktifSekarang = dimiliki[0];
+  }
+  localStorage.setItem(KUNCI_PENYIMPANAN.KARAKTER_AKTIF, aktifSekarang);
 
   if (localStorage.getItem(KUNCI_PENYIMPANAN.STATUS_MUTE) === null) {
     localStorage.setItem(KUNCI_PENYIMPANAN.STATUS_MUTE, "false");
@@ -68,7 +94,7 @@ function inisialisasiDataLokal() {
 
 // --- PENGELOLA NAMA PEMAIN ---
 function ambilNamaPemain() {
-  return localStorage.getItem(KUNCI_PENYIMPANAN.NAMA_PEMAIN) || "";
+  return localStorage.getItem(KUNCI_PENYIMPANAN.NAMA_PEMAIN) || localStorage.getItem("playerName") || "";
 }
 
 function simpanNamaPemain(namaBaru) {
@@ -142,17 +168,31 @@ function tambahKarakterDimiliki(idKarakter) {
 }
 
 function ambilKarakterAktif() {
-  const aktif = localStorage.getItem(KUNCI_PENYIMPANAN.KARAKTER_AKTIF);
-  const dimiliki = ambilKarakterDimiliki();
-  if (aktif && dimiliki.includes(aktif)) {
-    return aktif;
+  const aktifBaru = localStorage.getItem(KUNCI_PENYIMPANAN.KARAKTER_AKTIF);
+  const aktifLama = localStorage.getItem("activeCharacter");
+  const sumber = ambilSumberDaftarKarakter();
+
+  if (aktifBaru && aktifBaru !== "maim") {
+    if (sumber.length === 0 || sumber.some(k => k.id === aktifBaru)) {
+      return aktifBaru;
+    }
   }
-  return dimiliki[0];
+  if (aktifLama && aktifLama !== "maim") {
+    if (sumber.length === 0 || sumber.some(k => k.id === aktifLama)) {
+      return aktifLama;
+    }
+  }
+  const dimiliki = ambilKarakterDimiliki();
+  return dimiliki[0] || "karakter_1";
 }
 
 function simpanKarakterAktif(idKarakter) {
-  if (!cekSudahDimiliki(idKarakter)) return false;
+  if (!idKarakter) return false;
+  if (!cekSudahDimiliki(idKarakter)) {
+    tambahKarakterDimiliki(idKarakter);
+  }
   localStorage.setItem(KUNCI_PENYIMPANAN.KARAKTER_AKTIF, idKarakter);
+  localStorage.setItem("activeCharacter", idKarakter);
   return true;
 }
 

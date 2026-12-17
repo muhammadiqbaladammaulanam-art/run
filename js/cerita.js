@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
             : (posisiBicara === 'kiri' ? String(baris.gambar || '../asset/gambar/maim-idle.png').trim() : '');
         const srcKanan = baris.gambarKanan !== undefined
             ? String(baris.gambarKanan).trim()
-            : (posisiBicara === 'kanan' ? String(baris.gambar || '../asset/gambar/hilya-idle.png').trim() : '');
+            : (posisiBicara === 'kanan' ? String(baris.gambar || '../asset/gambar/hilber.png').trim() : '');
 
         if (srcKiri) {
             vnImgLeft.src = normalisasiAssetPath(srcKiri);
@@ -395,41 +395,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================================
-    // BAGIAN C: ARENA LARI MISI (TERSAMBUNG KE ambilKarakterAktif)
+    // BAGIAN C: ARENA LARI MISI (MENGIKUTI KARAKTER AKTIF PEMAIN)
     // =========================================================
-    const idKarakterDipakai = typeof ambilKarakterAktif === 'function'
-        ? ambilKarakterAktif()
-        : (localStorage.getItem('rts_activeCharacter') || 'maim');
+    let karakterDipakai = null;
+    let skillAktif = null;
+    let cachePose = {};
 
-    const karakterDipakai = typeof ambilKarakterById === 'function'
-        ? ambilKarakterById(idKarakterDipakai)
-        : {
-            id: 'maim',
-            nama: 'Maim',
-            skillId: 'skill_kosong',
-            pose: {
-                idle: '../asset/gambar/maim-idle.png',
-                lari1: '../asset/gambar/maim-lari1.png',
-                lari2: '../asset/gambar/maim-lari2.png',
-                loncat: '../asset/gambar/maim-loncat.png'
-            }
-        };
+    function muatKarakterDipakaiMisi() {
+        const idAktifBaru = typeof ambilKarakterAktif === 'function' ? ambilKarakterAktif() : '';
+        const idAktifLama = localStorage.getItem('activeCharacter') || '';
+        const idTersimpan = (idAktifBaru && idAktifBaru !== 'maim')
+            ? idAktifBaru
+            : (idAktifLama || idAktifBaru || 'karakter_1');
 
-    const skillAktif = (typeof DATA_SKILL !== 'undefined' && DATA_SKILL[karakterDipakai.skillId])
-        ? DATA_SKILL[karakterDipakai.skillId]
-        : { id: 'skill_kosong', nama: 'Pasif', tipe: 'pasif', ikon: '../asset/gambar/maim-idle.png' };
+        const daftarKarakter = (typeof DATA_KARAKTER !== 'undefined' && Array.isArray(DATA_KARAKTER))
+            ? DATA_KARAKTER
+            : [];
 
-    const cachePose = {};
-    ['idle', 'lari1', 'lari2', 'loncat'].forEach((kunci) => {
-        const src = normalisasiAssetPath((karakterDipakai.pose && karakterDipakai.pose[kunci]) || '../asset/gambar/maim-idle.png');
-        const img = new Image();
-        img.src = src;
-        cachePose[kunci] = src;
-    });
+        if (typeof ambilKarakterById === 'function') {
+            karakterDipakai = ambilKarakterById(idTersimpan);
+        } else if (daftarKarakter.length > 0) {
+            karakterDipakai = daftarKarakter.find(k => k.id === idTersimpan) || daftarKarakter[0];
+        } else {
+            karakterDipakai = {
+                id: 'karakter_1',
+                nama: 'Maim',
+                skillId: 'skill_maim',
+                pose: {
+                    idle: 'asset/gambar/maim-idle.png',
+                    lari1: 'asset/gambar/maim-lari-1.png',
+                    lari2: 'asset/gambar/maim-lari-2.png',
+                    loncat: 'asset/gambar/maim-lompat.png'
+                }
+            };
+        }
 
-    playerSprite.src = cachePose.idle;
-    skillIconImg.src = normalisasiAssetPath(skillAktif.ikon);
-    skillStatusText.textContent = skillAktif.tipe === 'aktif' ? 'AKTIF (P/I)' : 'PASIF';
+        skillAktif = (typeof DATA_SKILL !== 'undefined' && DATA_SKILL[karakterDipakai.skillId])
+            ? DATA_SKILL[karakterDipakai.skillId]
+            : { id: 'skill_kosong', nama: 'Pasif', tipe: 'pasif', ikon: karakterDipakai.pose.idle };
+
+        cachePose = {};
+        ['idle', 'lari1', 'lari2', 'loncat'].forEach((kunci) => {
+            const src = normalisasiAssetPath((karakterDipakai.pose && karakterDipakai.pose[kunci]) || karakterDipakai.pose.idle);
+            const img = new Image();
+            img.src = src;
+            cachePose[kunci] = src;
+        });
+
+        playerSprite.src = cachePose.idle;
+        skillIconImg.src = normalisasiAssetPath(skillAktif.ikon);
+        skillStatusText.textContent = skillAktif.tipe === 'aktif' ? 'SIAP (P/I)' : 'PASIF';
+    }
+
+    muatKarakterDipakaiMisi();
 
     let statusLari = 'idle';
     let skor = 0;
@@ -521,6 +539,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function siapkanDanMulaiMisiLari() {
         if (countdownInterval) clearInterval(countdownInterval);
+
+        muatKarakterDipakaiMisi();
 
         targetSkorMisi = Math.max(10, Number(chapterAktif.targetSkor) || 500);
         missionChapterName.textContent = `CHAPTER ${chapterAktif.nomor}`;
