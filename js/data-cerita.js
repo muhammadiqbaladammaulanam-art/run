@@ -84,10 +84,10 @@ const DAFTAR_CHAPTER = [
         deskripsiSelesai: 'Kamu berhasil datang meski terlambat'
     },
 
-    /*{
+    {
         id: 'chapter_2',
         nomor: 2,
-        judul: 'Jejak di Lembah Angin',
+        judul: 'rencana terselubung',
         targetSkor: 800,
 
         latarAwal: '',
@@ -95,58 +95,58 @@ const DAFTAR_CHAPTER = [
 
         dialogAwal: [
             {
-                pembicara: 'Maim',
+                pembicara: 'anos',
                 posisi: 'kiri',
-                gambarKiri: '../asset/gambar/maim-idle.png',
-                gambarKanan: '../asset/gambar/adli-idle.png',
-                teks: 'Tulis dialog pertama di sini...'
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'gimana?, jadi kemana kita?'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya kemana lagi kalau ga ke selah.'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'lagian ga mendung juga ayo'
             },
             {
                 pembicara: 'Adli',
                 posisi: 'kanan',
-                gambarKiri: '../asset/gambar/maim-idle.png',
-                gambarKanan: '../asset/gambar/adli-idle.png',
-                teks: 'Tulis dialog kedua di sini...'
-            },
-            {
-                pembicara: 'Maim',
-                posisi: 'kiri',
-                gambarKiri: '../asset/gambar/maim-loncat.png',
-                gambarKanan: '../asset/gambar/adli-idle.png',
-                teks: 'Tulis dialog ketiga di sini...'
-            },
-            {
-                pembicara: 'Adli',
-                posisi: 'kanan',
-                gambarKiri: '../asset/gambar/maim-idle.png',
-                gambarKanan: '../asset/gambar/adli-loncat.png',
-                teks: 'Tulis dialog keempat di sini...'
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/maim-idle.png',
+                teks: 'ya ayo aja sih aku ikut.'
             }
         ],
 
-        judulMisi: 'Melintasi Lembah Angin',
-        deskripsiMisi: 'Capai skor 800 untuk sampai ke Menara Bintang.',
+        judulMisi: 'rencana awal',
+        deskripsiMisi: 'Capai skor 800 untuk sampai ke selah.',
 
         dialogPenutup: [
             {
                 pembicara: 'Maim',
                 posisi: 'kiri',
                 gambarKiri: '../asset/gambar/maim-idle.png',
-                gambarKanan: '../asset/gambar/adli-idle.png',
-                teks: 'Tulis dialog penutup pertama saat pindah tempat...'
+                gambarKanan: '../asset/gambar/sona.png',
+                teks: 'selah!, gimana udah ada rencana tempat untuk hal itu?'
             },
             {
-                pembicara: 'Adli',
+                pembicara: 'selah',
                 posisi: 'kanan',
-                gambarKiri: '../asset/gambar/maim-idle.png',
-                gambarKanan: '../asset/gambar/adli-idle.png',
-                teks: 'Tulis dialog penutup kedua saat pindah tempat...'
+                gambarKiri: '../asset/gambar/sona.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'ya sudah ada sih tapi liat dulu jadi atau ndaknya'
             }
         ],
 
         judulSelesai: 'Chapter 2 Selesai!',
-        deskripsiSelesai: 'Lembah Angin telah berhasil kamu taklukkan.'
-    },*/
+        deskripsiSelesai: 'rencana awal?'
+    },
 
     // =====================================================================
     // TEMPLATE LENGKAP UNTUK MENAMBAH CHAPTER 2 DAN SETERUSNYA
