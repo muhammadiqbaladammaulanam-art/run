@@ -1,0 +1,1054 @@
+:root {
+    --bg-sky-top: #F7FAFC;
+    --bg-sky-mid: #EBF4FA;
+    --bg-sky-bottom: #E2EEF8;
+    --ground-dark: #2B323B;
+    --accent-red: #C84B4B;
+    --accent-blue: #3B82C4;
+    --accent-cyan: #38BDF8;
+    --accent-gold: #FACC15;
+    --text-dark: #1E242B;
+    --text-muted: #64748B;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(160deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 52%, var(--bg-sky-bottom) 100%);
+    color: var(--text-dark);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.035;
+    background-image: radial-gradient(#0F172A 0.75px, transparent 0.75px);
+    background-size: 16px 16px;
+}
+
+/* =========================================================
+   1. LAYAR PETA PEMILIHAN CHAPTER (MEMANJANG KE KANAN & BERKELOK)
+   ========================================================= */
+.story-map-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 5;
+    padding: 18px 0 16px;
+    background:
+        radial-gradient(circle at 12% 22%, rgba(56, 189, 248, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 78%, rgba(59, 130, 196, 0.14) 0%, transparent 45%);
+    /* =========================================================
+       [PENANDA GAMBAR PETA LATAR]
+       Jika suatu saat mau pasang gambar peta di latar belakang,
+       hapus tanda komentar di bawah & isi nama file gambarmu:
+       ========================================================= */
+    /* background-image: url('../asset/gambar/peta-dunia.png'); */
+    background-size: cover;
+    background-position: center;
+}
+
+.map-header {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto 10px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.btn-back-arena {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(59, 130, 196, 0.24);
+    border-radius: 16px;
+    padding: 10px 16px;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    box-shadow: 0 8px 20px rgba(30, 36, 43, 0.07);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-back-arena:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-blue);
+}
+
+.map-title-wrap {
+    text-align: center;
+}
+
+.map-badge {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--accent-blue);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(59, 130, 196, 0.2);
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 3px;
+}
+
+.map-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.2rem, 3.2vw, 1.65rem);
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.map-progress-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(30, 36, 43, 0.08);
+    border-radius: 16px;
+    padding: 8px 14px;
+    box-shadow: 0 8px 20px rgba(30, 36, 43, 0.06);
+}
+
+.prog-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+}
+
+.prog-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+}
+
+.map-legend {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto 8px;
+    padding: 0 18px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.82);
+    padding: 4px 12px;
+    border-radius: 99px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-locked { background: #94A3B8; }
+.dot-open { background: #38BDF8; }
+.dot-done { background: #FACC15; }
+
+/* Wadah Geser Horizontal ke Kanan */
+.chapter-nodes-wrapper {
+    flex: 1;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    align-items: center;
+    cursor: grab;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 130, 196, 0.45) rgba(255, 255, 255, 0.4);
+}
+
+.chapter-nodes-wrapper:active {
+    cursor: grabbing;
+}
+
+.chapter-nodes-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.chapter-nodes-wrapper::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 99px;
+    margin: 0 24px;
+}
+
+.chapter-nodes-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 196, 0.45);
+    border-radius: 99px;
+}
+
+.chapter-nodes-track {
+    position: relative;
+    height: 360px;
+    min-width: 100%;
+    flex-shrink: 0;
+}
+
+.chapter-path-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.chapter-node-card {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 146px;
+    z-index: 3;
+}
+
+.chapter-circle-btn {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 4px solid #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.chapter-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.chapter-status-mini {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+/* Status 1: Belum Terbuka (Abu-abu) */
+.chapter-circle-btn.state-locked {
+    background: linear-gradient(145deg, #CBD5E1, #94A3B8);
+    color: #F8FAFC;
+    box-shadow: 0 10px 22px rgba(100, 116, 139, 0.26);
+    cursor: not-allowed;
+}
+
+/* Status 2: Sudah Terbuka (Biru Muda Cerah + Efek Mengkilap) */
+.chapter-circle-btn.state-open {
+    background: linear-gradient(145deg, #7DD3FC 0%, #38BDF8 55%, #0284C7 100%);
+    color: #FFFFFF;
+    box-shadow: 0 14px 28px rgba(56, 189, 248, 0.42);
+}
+
+.chapter-circle-btn.state-open::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -130%;
+    width: 65%;
+    height: 140%;
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.82) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+}
+
+.chapter-circle-btn.state-open:hover,
+.chapter-circle-btn.state-open:active {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 18px 34px rgba(56, 189, 248, 0.58);
+}
+
+.chapter-circle-btn.state-open:hover::after,
+.chapter-circle-btn.state-open:active::after {
+    left: 150%;
+}
+
+/* Status 3: Sudah Selesai (Kuning Cerah) */
+.chapter-circle-btn.state-completed {
+    background: linear-gradient(145deg, #FEF08A 0%, #FACC15 55%, #EAB308 100%);
+    color: #713F12;
+    box-shadow: 0 14px 28px rgba(250, 204, 21, 0.4);
+}
+
+.chapter-circle-btn.state-completed::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -130%;
+    width: 65%;
+    height: 140%;
+    background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
+}
+
+.chapter-circle-btn.state-completed:hover,
+.chapter-circle-btn.state-completed:active {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 18px 34px rgba(234, 179, 8, 0.52);
+}
+
+.chapter-circle-btn.state-completed:hover::after,
+.chapter-circle-btn.state-completed:active::after {
+    left: 150%;
+}
+
+.chapter-node-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-dark);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(30, 36, 43, 0.08);
+    padding: 4px 10px;
+    border-radius: 99px;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
+    line-height: 1.25;
+}
+
+/* =========================================================
+   2. LAYAR ADEGAN DIALOG (VISUAL NOVEL KIRI & KANAN SETENGAH BADAN)
+   ========================================================= */
+.story-cutscene-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.cutscene-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, #E0F2FE 0%, #F8FAFC 65%, #CBD5E1 100%);
+    background-size: cover;
+    background-position: center;
+    transition: background 0.45s ease;
+}
+
+.cutscene-bg.scene-moved {
+    background: linear-gradient(180deg, #FEF3C7 0%, #FFFBEB 60%, #FDE68A 100%);
+    background-size: cover;
+    background-position: center;
+}
+
+.cutscene-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 12;
+}
+
+.cutscene-chapter-tag,
+.cutscene-step-tag {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(59, 130, 196, 0.24);
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Panggung Karakter Kiri & Kanan Setengah Badan */
+.vn-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 92px;
+    height: min(68vh, 460px);
+    max-width: 980px;
+    margin: 0 auto;
+    pointer-events: none;
+    z-index: 6;
+    overflow: hidden;
+}
+
+.vn-char-slot {
+    position: absolute;
+    bottom: -18%;
+    width: min(44vw, 310px);
+    height: 112%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease, opacity 0.28s ease;
+}
+
+.vn-char-slot.vn-left {
+    left: 2%;
+}
+
+.vn-char-slot.vn-right {
+    right: 2%;
+}
+
+.vn-char-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.22));
+}
+
+/* Karakter yang sedang berbicara: terang & sedikit maju */
+.vn-char-slot.is-speaking {
+    transform: translateY(-12px) scale(1.04);
+    filter: brightness(1.03);
+    opacity: 1;
+    z-index: 8;
+}
+
+/* Karakter lawan bicara: sedikit meredup & mundur */
+.vn-char-slot.is-dimmed {
+    transform: translateY(6px) scale(0.95);
+    filter: brightness(0.68) saturate(0.8);
+    opacity: 0.88;
+    z-index: 6;
+}
+
+.cutscene-dialog-panel {
+    position: relative;
+    z-index: 12;
+    width: min(100%, 740px);
+    margin: 0 auto 6px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 2px solid var(--accent-blue);
+    border-radius: 22px;
+    padding: 18px 22px;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.2);
+}
+
+.dialog-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.cutscene-speaker {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.cutscene-hint {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.cutscene-text {
+    font-size: 1.04rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-dark);
+    min-height: 48px;
+}
+
+.cutscene-choice-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 30;
+    cursor: default;
+}
+
+.choice-card {
+    width: 100%;
+    max-width: 440px;
+    background: #FFFFFF;
+    border-radius: 26px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+}
+
+.choice-tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: #EFF6FF;
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+}
+
+.choice-tag.tag-gold {
+    background: #FEF9C3;
+    color: #854D0E;
+}
+
+.choice-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.choice-desc {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-bottom: 22px;
+}
+
+.choice-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-choice {
+    width: 100%;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.btn-choice:hover {
+    transform: translateY(-2px);
+}
+
+.btn-start-mission {
+    background: linear-gradient(145deg, #38BDF8, #0284C7);
+    color: #FFFFFF;
+    box-shadow: 0 10px 22px rgba(2, 132, 199, 0.28);
+}
+
+.btn-next-chapter {
+    background: linear-gradient(145deg, #FACC15, #EAB308);
+    color: #713F12;
+    box-shadow: 0 10px 22px rgba(234, 179, 8, 0.28);
+}
+
+.btn-return-map {
+    background: #E2E8F0;
+    color: var(--text-dark);
+}
+
+/* =========================================================
+   3. ARENA LARI MISI CERITA
+   ========================================================= */
+.game-arena {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.bg-stars {
+    position: absolute;
+    inset: 0;
+    bottom: 92px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.bg-star-item {
+    position: absolute;
+    color: rgba(59, 130, 196, 0.26);
+    font-size: 14px;
+    will-change: transform;
+}
+
+.hud-top {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.btn-abort-mission {
+    pointer-events: auto;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(59, 130, 196, 0.24);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(30, 36, 43, 0.08);
+}
+
+.mission-target-box {
+    flex: 1;
+    max-width: 360px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: 0 10px 24px rgba(30, 36, 43, 0.08);
+}
+
+.target-top-text {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+}
+
+.target-bar-bg {
+    width: 100%;
+    height: 8px;
+    border-radius: 99px;
+    background: #E2E8F0;
+    overflow: hidden;
+}
+
+.target-bar-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #38BDF8, #0284C7);
+    transition: width 0.15s ease;
+}
+
+.countdown-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 35;
+    pointer-events: none;
+}
+
+.countdown-number {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 6rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    text-shadow: 0 12px 32px rgba(2, 132, 199, 0.75);
+    animation: countZoom 0.7s ease;
+}
+
+@keyframes countZoom {
+    0% { transform: scale(0.45); opacity: 0; }
+    60% { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.playfield {
+    position: absolute;
+    inset: 0;
+    bottom: 92px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.player-wrapper {
+    position: absolute;
+    left: 16%;
+    bottom: 0;
+    width: 102px;
+    height: 118px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    will-change: transform;
+    z-index: 12;
+}
+
+.player-wrapper.skill-purple-light {
+    filter: drop-shadow(0 0 18px #A855F7) drop-shadow(0 0 34px #7E22CE);
+}
+
+.player-wrapper.skill-purple-light .player-sprite {
+    opacity: 0.72;
+    filter: hue-rotate(250deg) saturate(1.8) brightness(1.2);
+}
+
+.player-wrapper.skill-soleh-dash {
+    filter: drop-shadow(-14px 0 16px rgba(59, 130, 196, 0.85)) drop-shadow(0 0 18px rgba(229, 169, 60, 0.8));
+}
+
+.player-wrapper.skill-adli-float {
+    filter: drop-shadow(0 12px 18px rgba(16, 185, 129, 0.65));
+}
+
+.player-sprite {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+}
+
+.player-shadow {
+    position: absolute;
+    left: 16%;
+    bottom: -6px;
+    width: 78px;
+    height: 15px;
+    margin-left: 12px;
+    background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0) 75%);
+    border-radius: 50%;
+    z-index: 11;
+}
+
+.dust-container,
+.obstacles-container {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+}
+
+.dust-puff {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(148, 163, 184, 0.65);
+    animation: dustFade 0.45s ease-out forwards;
+}
+
+@keyframes dustFade {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+    100% { transform: translate(-24px, -10px) scale(0.2); opacity: 0; }
+}
+
+.hilya-book-proj {
+    position: absolute;
+    width: 38px;
+    height: 30px;
+    border-radius: 6px 10px 10px 6px;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 60%, #1E3A8A 100%);
+    border: 2px solid #93C5FD;
+    border-right: 5px solid #F8FAFC;
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 14;
+}
+
+.hilya-book-proj::after {
+    content: '★';
+    color: #FDE047;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.obstacle-item {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.obstacle-item.obs-ground {
+    background: linear-gradient(165deg, #333C48 0%, #1A2028 100%);
+    border-top: 3px solid var(--accent-red);
+    border-radius: 10px 10px 3px 3px;
+}
+
+.obstacle-item.obs-air {
+    background: linear-gradient(135deg, #1E293B 0%, #334155 55%, #0F172A 100%);
+    border: 2px solid var(--accent-blue);
+    border-radius: 99px;
+}
+
+.ground-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 92px;
+    background-color: var(--ground-dark);
+    z-index: 9;
+    overflow: hidden;
+}
+
+.ground-neon-line {
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-red), var(--accent-blue));
+}
+
+.ground-plates {
+    position: relative;
+    width: 200%;
+    height: calc(100% - 4px);
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 118px,
+        rgba(255, 255, 255, 0.08) 118px,
+        rgba(255, 255, 255, 0.08) 120px
+    );
+}
+
+.dialog-box {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translate(-50%, 140%);
+    width: min(90%, 480px);
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid var(--accent-blue);
+    border-radius: 18px;
+    padding: 12px 20px;
+    z-index: 25;
+    opacity: 0;
+    transition: transform 0.35s ease, opacity 0.3s ease;
+}
+
+.dialog-box.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+.dialog-speaker {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+}
+
+.dialog-text {
+    font-size: 0.96rem;
+    font-weight: 600;
+}
+
+.btn-skill {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translate(0, -50%);
+    z-index: 22;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--accent-blue);
+    border-radius: 20px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.skill-icon-wrap {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #EFF6FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skill-icon-wrap img {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+}
+
+.skill-cooldown-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    color: #FFFFFF;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+}
+
+.skill-key-hint {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+}
+
+.gameover-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.gameover-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.gameover-card {
+    width: 100%;
+    max-width: 400px;
+    background: #FFFFFF;
+    border-radius: 26px;
+    padding: 26px 22px;
+    text-align: center;
+}
+
+.gameover-tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: #F1F5F9;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.gameover-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--accent-red);
+    margin-bottom: 10px;
+}
+
+.fail-info {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.gameover-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.go-btn {
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.go-btn-retry {
+    background: linear-gradient(145deg, #3B82C4, #2C68A1);
+    color: #FFFFFF;
+}
+
+.go-btn-back {
+    background: #E2E8F0;
+    color: var(--text-dark);
+}

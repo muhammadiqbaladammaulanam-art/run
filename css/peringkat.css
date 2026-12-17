@@ -1,0 +1,450 @@
+:root {
+    --bg-top: #F8FAFC;
+    --bg-bottom: #EFF4F9;
+    --surface-white: rgba(255, 255, 255, 0.95);
+    --accent-red: #C84B4B;
+    --accent-blue: #3B82C4;
+    --accent-gold: #E5A93C;
+    --text-dark: #1E242B;
+    --text-muted: #64748B;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    min-height: 100%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    color: var(--text-dark);
+}
+
+.grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.035;
+    background-image: radial-gradient(#000000 0.75px, transparent 0.75px);
+    background-size: 16px 16px;
+}
+
+.rank-page {
+    position: relative;
+    z-index: 5;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 22px 18px 42px;
+}
+
+/* Header */
+.rank-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-white);
+    border: 1.5px solid rgba(59, 130, 196, 0.28);
+    padding: 10px 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    box-shadow: 0 8px 20px rgba(30, 36, 43, 0.07);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-back:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-blue);
+}
+
+.header-title-group {
+    text-align: center;
+}
+
+.header-tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--accent-blue);
+    background: #EFF6FF;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 4px;
+}
+
+.header-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.25rem, 3.5vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--text-dark);
+}
+
+.player-best-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    padding: 8px 14px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.08);
+}
+
+.pill-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #B45309;
+}
+
+.pill-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+/* Podium 3 Besar */
+.podium-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.podium-card {
+    background: var(--surface-white);
+    border: 1.5px solid rgba(30, 36, 43, 0.08);
+    border-radius: 22px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: 0 12px 26px rgba(30, 36, 43, 0.08);
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.podium-card:hover {
+    transform: translateY(-3px);
+}
+
+.podium-card.rank-1 {
+    order: 2;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    border-color: var(--accent-gold);
+    background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+    box-shadow: 0 16px 32px rgba(229, 169, 60, 0.22);
+}
+
+.podium-card.rank-2 {
+    order: 1;
+    border-color: #94A3B8;
+}
+
+.podium-card.rank-3 {
+    order: 3;
+    border-color: #D97706;
+}
+
+.podium-card.is-player {
+    outline: 2.5px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+.podium-badge {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+    background: #F1F5F9;
+    color: var(--text-dark);
+}
+
+.rank-1 .podium-badge {
+    background: var(--accent-gold);
+    color: #FFFFFF;
+}
+
+.rank-2 .podium-badge {
+    background: #64748B;
+    color: #FFFFFF;
+}
+
+.rank-3 .podium-badge {
+    background: #B45309;
+    color: #FFFFFF;
+}
+
+.podium-avatar {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 10px;
+    border-radius: 18px;
+    background: #F1F5F9;
+    border: 2px solid rgba(59, 130, 196, 0.25);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rank-1 .podium-avatar {
+    width: 78px;
+    height: 78px;
+    border-color: var(--accent-gold);
+}
+
+.podium-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.podium-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.podium-sub {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.podium-score {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+}
+
+.rank-1 .podium-score {
+    color: #B45309;
+    font-size: 1.18rem;
+}
+
+/* Daftar Peringkat Lengkap */
+.leaderboard-panel {
+    background: var(--surface-white);
+    border: 1.5px solid rgba(30, 36, 43, 0.08);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: 0 14px 30px rgba(30, 36, 43, 0.08);
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    padding: 0 12px 12px;
+    border-bottom: 1.5px solid #F1F5F9;
+}
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.rank-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    transition: transform 0.18s ease;
+}
+
+.rank-row:hover {
+    transform: translateX(3px);
+}
+
+.rank-row.is-player {
+    background: #EFF6FF;
+    border-color: var(--accent-blue);
+    box-shadow: 0 6px 16px rgba(59, 130, 196, 0.14);
+}
+
+.row-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.row-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: #E2E8F0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--text-dark);
+}
+
+.rank-row.top-1 .row-number {
+    background: var(--accent-gold);
+    color: #FFFFFF;
+}
+
+.rank-row.top-2 .row-number {
+    background: #64748B;
+    color: #FFFFFF;
+}
+
+.rank-row.top-3 .row-number {
+    background: #B45309;
+    color: #FFFFFF;
+}
+
+.rank-row.is-player .row-number {
+    background: var(--accent-blue);
+    color: #FFFFFF;
+}
+
+.row-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.row-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.row-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.row-name-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.row-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tag-you {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    background: var(--accent-blue);
+    color: #FFFFFF;
+    padding: 2px 7px;
+    border-radius: 99px;
+    flex-shrink: 0;
+}
+
+.row-desc {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.row-score {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    flex-shrink: 0;
+}
+
+.rank-row.is-player .row-score {
+    color: var(--accent-blue);
+}
+
+@media (max-width: 540px) {
+    .podium-section {
+        gap: 8px;
+    }
+
+    .podium-card {
+        padding: 12px 8px;
+        border-radius: 18px;
+    }
+
+    .podium-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .rank-1 .podium-avatar {
+        width: 62px;
+        height: 62px;
+    }
+
+    .podium-name {
+        font-size: 0.84rem;
+    }
+
+    .podium-score {
+        font-size: 0.9rem;
+    }
+}

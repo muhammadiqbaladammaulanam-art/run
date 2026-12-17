@@ -594,7 +594,8 @@ html, body {
     pointer-events: none;
 }
 
-.hud-bottom-left {
+.hud-bottom-left,
+.hud-bottom-right {
     display: flex;
     gap: 12px;
     pointer-events: auto;
@@ -625,6 +626,19 @@ html, body {
 
 .nav-karakter {
     background: linear-gradient(145deg, #C84B4B, #A33636);
+}
+
+.nav-cerita {
+    background: linear-gradient(145deg, #7C3AED, #5B21B6);
+}
+
+.nav-peringkat {
+    background: linear-gradient(145deg, #E5A93C, #B45309);
+}
+
+.nav-cerita-locked {
+    background: linear-gradient(145deg, #64748B, #475569);
+    opacity: 0.9;
 }
 
 .nav-badge {
@@ -846,18 +860,19 @@ html, body {
         right: 12px;
     }
 
-    .hud-bottom-left {
+    .hud-bottom-left,
+    .hud-bottom-right {
         gap: 8px;
     }
 
     .nav-btn {
-        min-width: 88px;
-        padding: 10px 12px;
+        min-width: 82px;
+        padding: 10px 11px;
         border-radius: 14px;
     }
 
     .nav-title {
-        font-size: 0.82rem;
+        font-size: 0.78rem;
     }
 
     .btn-skill {

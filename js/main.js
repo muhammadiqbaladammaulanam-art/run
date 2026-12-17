@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const SYARAT_SKOR_CERITA = 1000;
+
     const DAFTAR_DIALOG_1000 = [
         {
             skorTarget: 1000,
@@ -32,6 +34,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const bgStarsContainer = document.getElementById('bg-stars');
     const btnProfile = document.getElementById('btn-profile');
     const navBottomLeft = document.getElementById('nav-bottom-left');
+    const navBottomRight = document.getElementById('nav-bottom-right');
+    const btnCerita = document.getElementById('btn-cerita');
+    const ceritaLockBadge = document.getElementById('cerita-lock-badge');
+
     const btnSkill = document.getElementById('btn-skill');
     const skillIconImg = document.getElementById('skill-icon-img');
     const skillCooldownOverlay = document.getElementById('skill-cooldown-overlay');
@@ -142,6 +148,32 @@ document.addEventListener('DOMContentLoaded', () => {
     let audioVoiceAktif = null;
     let lastFrameTime = performance.now();
 
+    function cekKunciCerita() {
+        if (!btnCerita || !ceritaLockBadge) return false;
+        const skorTerbaik = typeof SimpanLokal !== 'undefined'
+            ? SimpanLokal.getHighScore()
+            : (parseInt(localStorage.getItem('highScore'), 10) || 0);
+
+        if (skorTerbaik >= SYARAT_SKOR_CERITA) {
+            btnCerita.classList.remove('nav-cerita-locked');
+            ceritaLockBadge.textContent = 'STORY';
+            return true;
+        } else {
+            btnCerita.classList.add('nav-cerita-locked');
+            ceritaLockBadge.textContent = `SKOR ${SYARAT_SKOR_CERITA.toLocaleString('id-ID')}`;
+            return false;
+        }
+    }
+
+    if (btnCerita) {
+        btnCerita.addEventListener('click', (e) => {
+            if (!cekKunciCerita()) {
+                e.preventDefault();
+                tampilkanDialogBawah('Sistem', `Capai Skor Tertinggi ${SYARAT_SKOR_CERITA.toLocaleString('id-ID')} untuk membuka Cerita Utama!`, 3000);
+            }
+        });
+    }
+
     function isSuaraDibisukan() {
         if (typeof SimpanLokal !== 'undefined') return SimpanLokal.getAudioMuted();
         return localStorage.getItem('audioMuted') === 'true';
@@ -232,10 +264,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tampilkanMenu) {
             btnProfile.classList.remove('hide-up');
             if (navBottomLeft) navBottomLeft.classList.remove('hide-down');
+            if (navBottomRight) navBottomRight.classList.remove('hide-down');
             btnSkill.classList.remove('visible');
+            cekKunciCerita();
         } else {
             btnProfile.classList.add('hide-up');
             if (navBottomLeft) navBottomLeft.classList.add('hide-down');
+            if (navBottomRight) navBottomRight.classList.add('hide-down');
             btnSkill.classList.add('visible');
         }
     }
@@ -573,6 +608,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        cekKunciCerita();
+
         hudScoreEl.textContent = skorAkhir;
         hudStarEl.textContent = pemain.star;
         goScoreEl.textContent = skorAkhir;
@@ -777,6 +814,7 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(loopGame);
     }
 
+    cekKunciCerita();
     siapkanBintangLatar();
     requestAnimationFrame(loopGame);
 });

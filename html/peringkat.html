@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Run to the Star — Papan Peringkat</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="../css/peringkat.css">
+</head>
+<body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <main class="rank-page">
+        <header class="rank-header">
+            <a href="main.html" class="btn-back" title="Kembali ke Arena">
+                <span class="back-arrow">←</span>
+                <span>ARENA</span>
+            </a>
+
+            <div class="header-title-group">
+                <span class="header-tag">HALL OF STARS</span>
+                <h1 class="header-title">PAPAN PERINGKAT</h1>
+            </div>
+
+            <div class="player-best-pill">
+                <span class="pill-label">REKORMU</span>
+                <span class="pill-value" id="player-best-score">0</span>
+            </div>
+        </header>
+
+        <!-- Podium 3 Besar -->
+        <section class="podium-section" id="podium-container" aria-label="Peringkat 3 Besar"></section>
+
+        <!-- Daftar Peringkat Lengkap -->
+        <section class="leaderboard-panel">
+            <div class="panel-head">
+                <span>POSISI &amp; KARAKTER</span>
+                <span>SKOR TERTINGGI</span>
+            </div>
+            <div class="leaderboard-list" id="leaderboard-list"></div>
+        </section>
+    </main>
+
+    <script src="../js/simpan-lokal.js"></script>
+    <script src="../js/data-karakter.js"></script>
+    <script src="../js/peringkat.js"></script>
+</body>
+</html>

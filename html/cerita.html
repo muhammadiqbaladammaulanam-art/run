@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Run to the Star — Cerita Utama</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="../css/cerita.css">
+</head>
+<body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- ================= 1. LAYAR PETA PEMILIHAN CHAPTER ================= -->
+    <section class="story-map-screen" id="screen-map">
+        <header class="map-header">
+            <a href="main.html" class="btn-back-arena" title="Kembali ke Arena">
+                <span>←</span>
+                <span>ARENA</span>
+            </a>
+
+            <div class="map-title-wrap">
+                <span class="map-badge">STORY MODE</span>
+                <h1 class="map-title">CERITA UTAMA</h1>
+            </div>
+
+            <div class="map-progress-pill">
+                <span class="prog-label">SELESAI</span>
+                <span class="prog-val" id="map-progress-text">0 / 1</span>
+            </div>
+        </header>
+
+        <div class="map-legend">
+            <span class="legend-item"><i class="dot dot-locked"></i> Terkunci</span>
+            <span class="legend-item"><i class="dot dot-open"></i> Terbuka</span>
+            <span class="legend-item"><i class="dot dot-done"></i> Selesai</span>
+        </div>
+
+        <!-- Wadah Geser Horizontal ke Kanan -->
+        <div class="chapter-nodes-wrapper" id="chapter-nodes-wrapper">
+            <div class="chapter-nodes-track" id="chapter-nodes-container"></div>
+        </div>
+    </section>
+
+    <!-- ================= 2. LAYAR ADEGAN DIALOG (VISUAL NOVEL KIRI & KANAN) ================= -->
+    <section class="story-cutscene-screen hidden" id="screen-cutscene">
+        <div class="cutscene-bg" id="cutscene-bg"></div>
+
+        <header class="cutscene-top">
+            <span class="cutscene-chapter-tag" id="cutscene-chapter-tag">CHAPTER 1</span>
+            <span class="cutscene-step-tag" id="cutscene-step-tag">Dialog 1 / 4</span>
+        </header>
+
+        <!-- Panggung Karakter Kiri & Kanan Setengah Badan -->
+        <div class="vn-stage">
+            <div class="vn-char-slot vn-left hidden" id="vn-slot-left">
+                <img id="vn-img-left" src="" alt="Karakter Kiri">
+            </div>
+
+            <div class="vn-char-slot vn-right hidden" id="vn-slot-right">
+                <img id="vn-img-right" src="" alt="Karakter Kanan">
+            </div>
+        </div>
+
+        <!-- Kotak Percakapan -->
+        <div class="cutscene-dialog-panel" id="cutscene-dialog-panel">
+            <div class="dialog-header-row">
+                <span class="cutscene-speaker" id="cutscene-speaker">Nama Karakter</span>
+                <span class="cutscene-hint" id="cutscene-hint">Ketuk untuk lanjut ▸</span>
+            </div>
+            <p class="cutscene-text" id="cutscene-text">...</p>
+        </div>
+
+        <!-- Panel Pilihan Setelah 4 Kali Percakapan Selesai -->
+        <div class="cutscene-choice-backdrop hidden" id="choice-backdrop">
+            <div class="choice-card">
+                <span class="choice-tag" id="choice-chapter-label">MISI CHAPTER 1</span>
+                <h2 class="choice-title" id="choice-mission-title">Misi Berlari Menuju Bintang</h2>
+                <p class="choice-desc" id="choice-mission-desc">Capai target skor untuk melanjutkan perjalanan cerita.</p>
+
+                <div class="choice-buttons">
+                    <button type="button" class="btn-choice btn-start-mission" id="btn-start-mission">
+                        LANJUT SELESAIKAN MISI
+                    </button>
+                    <button type="button" class="btn-choice btn-return-map" id="btn-return-map">
+                        KEMBALI
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Selesai Chapter (Setelah Pindah Tempat & Dialog Penutup) -->
+        <div class="cutscene-choice-backdrop hidden" id="complete-backdrop">
+            <div class="choice-card complete-card">
+                <span class="choice-tag tag-gold">★ CHAPTER SELESAI ★</span>
+                <h2 class="choice-title" id="complete-title">Chapter 1 Tuntas!</h2>
+                <p class="choice-desc" id="complete-desc">Perjalanan berhasil diselesaikan.</p>
+
+                <div class="choice-buttons">
+                    <button type="button" class="btn-choice btn-next-chapter" id="btn-next-chapter">
+                        LANJUT CHAPTER BERIKUTNYA
+                    </button>
+                    <button type="button" class="btn-choice btn-return-map" id="btn-complete-to-map">
+                        DAFTAR CHAPTER
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. LAYAR ARENA LARI MISI CERITA ================= -->
+    <main class="game-arena hidden" id="screen-mission">
+        <div class="bg-stars" id="bg-stars" aria-hidden="true"></div>
+
+        <!-- HUD Atas Misi -->
+        <header class="hud-top">
+            <button type="button" class="btn-abort-mission" id="btn-abort-mission" title="Keluar ke Daftar Chapter">
+                ← DAFTAR CHAPTER
+            </button>
+
+            <div class="mission-target-box">
+                <div class="target-top-text">
+                    <span id="mission-chapter-name">CHAPTER 1</span>
+                    <span><strong id="hud-score">0</strong> / <strong id="hud-target-score">500</strong></span>
+                </div>
+                <div class="target-bar-bg">
+                    <div class="target-bar-fill" id="target-bar-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hitung Mundur 3 - 2 - 1 - MULAI -->
+        <div class="countdown-overlay hidden" id="countdown-overlay">
+            <span class="countdown-number" id="countdown-number">3</span>
+        </div>
+
+        <!-- Kotak Notifikasi Skill -->
+        <div class="dialog-box" id="dialog-box" aria-live="polite">
+            <span class="dialog-speaker" id="dialog-speaker">Karakter</span>
+            <p class="dialog-text" id="dialog-text">...</p>
+        </div>
+
+        <!-- Arena Bermain -->
+        <div class="playfield" id="playfield">
+            <div class="player-wrapper" id="player-wrapper">
+                <img id="player-sprite" class="player-sprite" src="" alt="Karakter">
+            </div>
+            <div class="player-shadow" id="player-shadow"></div>
+            <div class="dust-container" id="dust-container"></div>
+            <div class="obstacles-container" id="obstacles-container"></div>
+        </div>
+
+        <!-- Lantai Pijakan -->
+        <div class="ground-track" id="ground-track">
+            <div class="ground-neon-line"></div>
+            <div class="ground-plates" id="ground-plates"></div>
+        </div>
+
+        <!-- Tombol Skill -->
+        <button type="button" class="btn-skill" id="btn-skill" title="Gunakan Skill (P / I)">
+            <div class="skill-icon-wrap">
+                <img id="skill-icon-img" src="" alt="Ikon Skill">
+                <div class="skill-cooldown-overlay" id="skill-cooldown-overlay"></div>
+            </div>
+            <span class="skill-key-hint" id="skill-status-text">PASIF</span>
+        </button>
+
+        <!-- Panel Gagal Misi (Jika Nabrak Sebelum Target Skor Tercapai) -->
+        <div class="gameover-backdrop" id="mission-fail-backdrop">
+            <div class="gameover-card">
+                <span class="gameover-tag">MISI TERHENTI</span>
+                <h2 class="gameover-title">COBA LAGI</h2>
+                <p class="fail-info">Skor kamu: <strong id="fail-score">0</strong> / Target: <strong id="fail-target">500</strong></p>
+                <div class="gameover-actions">
+                    <button type="button" class="go-btn go-btn-retry" id="btn-mission-retry">ULANGI LARI</button>
+                    <button type="button" class="go-btn go-btn-back" id="btn-mission-back-map">DAFTAR CHAPTER</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/simpan-lokal.js"></script>
+    <script src="../js/suara-game.js"></script>
+    <script src="../js/data-karakter.js"></script>
+    <script src="../js/skill-karakter.js"></script>
+    <script src="../js/data-cerita.js"></script>
+    <script src="../js/cerita.js"></script>
+</body>
+</html>
