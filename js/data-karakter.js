@@ -49,7 +49,7 @@ const DATA_KARAKTER = [
         id: 'karakter_4',
         nama: 'rafi setya',
         tier: 'Langka',
-        harga: 222,
+        harga: 111,
         cerita: 'rafi remaja yang suka bermain game hingga suatu hari ia ingin membuat game itu sendiri',
         skillId: 'skill_setya',
         pose: {
@@ -91,7 +91,7 @@ const DATA_KARAKTER = [
         id: 'karakter_7',
         nama: 'Dimas',
         tier: 'Spesial',
-        harga: 333,
+        harga: 222,
         cerita: 'fans berat dari laurielle mau jadi vtuber tapi dia laki!',
         skillId: 'skill_dimas',
         pose: {

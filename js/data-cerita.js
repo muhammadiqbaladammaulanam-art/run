@@ -151,8 +151,8 @@ const DAFTAR_CHAPTER = [
         {
         id: 'chapter_3',
         nomor: 3,
-        judul: 'coming soon',
-        targetSkor: 1000000000,
+        judul: 'awal dari api',
+        targetSkor: 1000,
 
         latarAwal: '',
         latarTujuan: '',
@@ -163,117 +163,117 @@ const DAFTAR_CHAPTER = [
                 posisi: 'kiri',
                 gambarKiri: '../asset/gambar/sona.png',
                 gambarKanan: '../asset/gambar/maim-idle.png',
-                teks: 'gimana?, jadi kemana kita?'
-            },
-            {
-                pembicara: 'maim',
-                posisi: 'kanan',
-                gambarKiri: '../asset/gambar/sona.png',
-                gambarKanan: '../asset/gambar/maim-idle.png',
-                teks: 'ya kemana lagi kalau ga ke selah.'
-            },
-            {
-                pembicara: 'anos',
-                posisi: 'kiri',
-                gambarKiri: '../asset/gambar/sona.png',
-                gambarKanan: '../asset/gambar/maim-idle.png',
-                teks: 'lagian ga mendung juga ayo'
-            },
-            {
-                pembicara: 'maim',
-                posisi: 'kanan',
-                gambarKiri: '../asset/gambar/sona.png',
-                gambarKanan: '../asset/gambar/maim-idle.png',
-                teks: 'ya ayo aja sih aku ikut.'
-            }
-        ],
-
-        judulMisi: 'rencana awal',
-        deskripsiMisi: 'Capai skor 800 untuk sampai ke selah.',
-
-        dialogPenutup: [
-            {
-                pembicara: 'Maim',
-                posisi: 'kiri',
-                gambarKiri: '../asset/gambar/maim-idle.png',
-                gambarKanan: '../asset/gambar/sona.png',
-                teks: 'selah!, gimana udah ada rencana tempat untuk hal itu?'
+                teks: 'sesuai yang kita sepakati di awal bukan?'
             },
             {
                 pembicara: 'selah',
                 posisi: 'kanan',
                 gambarKiri: '../asset/gambar/sona.png',
                 gambarKanan: '../asset/gambar/5.png',
-                teks: 'ya sudah ada sih tapi liat dulu jadi atau ndaknya'
+                teks: 'ya di pertigaan jalan tikus'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/maim-idle.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'amankan dan kalahkan dengan cepat para kriminal itu'
+            },
+            {
+                pembicara: 'selah',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/maim-idle.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'ayo, sebelum mereka sadar mereka sedang di jebak.'
+            }
+        ],
+
+        judulMisi: 'pencegatan oknum kriminal geng lokal',
+        deskripsiMisi: 'Capai skor 1000 untuk sampai ke pertigaan.',
+
+        dialogPenutup: [
+            {
+                pembicara: 'Maim',
+                posisi: 'kiri',
+                gambarKiri: '../asset/gambar/maim-idle.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'mereka di sana masih kebingungan sergap dan amankan langsung?'
+            },
+            {
+                pembicara: 'maim',
+                posisi: 'kanan',
+                gambarKiri: '../asset/gambar/maim-idle.png',
+                gambarKanan: '../asset/gambar/5.png',
+                teks: 'lakukan!'
             }
         ],
 
         judulSelesai: 'Chapter 2 Selesai!',
-        deskripsiSelesai: 'rencana awal?'
+        deskripsiSelesai: 'rencana maim anos dan selah berhasil menggagalkan upaya penindasan terhadap orang lemah di sekitar'
     },
 
         {
         id: 'chapter_4',
         nomor: 4,
-        judul: 'rencana terselubung',
-        targetSkor: 800,
+        judul: 'aliansi',
+        targetSkor: 1000,
 
         latarAwal: '',
         latarTujuan: '',
 
         dialogAwal: [
             {
-                pembicara: 'anos',
+                pembicara: 'rafi',
                 posisi: 'kiri',
-                gambarKiri: '../asset/gambar/sona.png',
+                gambarKiri: '../asset/gambar/rafi1.png',
                 gambarKanan: '../asset/gambar/maim-idle.png',
-                teks: 'gimana?, jadi kemana kita?'
+                teks: 'kenapa datang pagi pagi begini ke lab ku?'
             },
             {
                 pembicara: 'maim',
                 posisi: 'kanan',
-                gambarKiri: '../asset/gambar/sona.png',
+                gambarKiri: '../asset/gambar/rafi1.png',
                 gambarKanan: '../asset/gambar/maim-idle.png',
-                teks: 'ya kemana lagi kalau ga ke selah.'
+                teks: 'aku mau menawarkan mu untuk ikut dalam tujuan kami, membasmi para kriminal yang dia atas'
             },
             {
-                pembicara: 'anos',
+                pembicara: 'rafi',
                 posisi: 'kiri',
-                gambarKiri: '../asset/gambar/sona.png',
+                gambarKiri: '../asset/gambar/rafi1.png',
                 gambarKanan: '../asset/gambar/maim-idle.png',
-                teks: 'lagian ga mendung juga ayo'
+                teks: 'maksudmu orang orang yang memegang aturan yang membenarkan sesuatu yang salah dengan kata demi kebaikan dan lainya itu?'
             },
             {
                 pembicara: 'maim',
                 posisi: 'kanan',
-                gambarKiri: '../asset/gambar/sona.png',
+                gambarKiri: '../asset/gambar/rafi1.png',
                 gambarKanan: '../asset/gambar/maim-idle.png',
-                teks: 'ya ayo aja sih aku ikut.'
+                teks: 'ya dan itu yang akan kita hancurkan sampai akar nya!.'
             }
         ],
 
-        judulMisi: 'rencana awal',
-        deskripsiMisi: 'Capai skor 800 untuk sampai ke selah.',
+        judulMisi: 'penerimaan di tempat anos',
+        deskripsiMisi: 'Capai skor 1000 untuk sampai ke anos.',
 
         dialogPenutup: [
             {
                 pembicara: 'Maim',
                 posisi: 'kiri',
                 gambarKiri: '../asset/gambar/maim-idle.png',
-                gambarKanan: '../asset/gambar/sona.png',
-                teks: 'selah!, gimana udah ada rencana tempat untuk hal itu?'
+                gambarKanan: '../asset/gambar/rafi1.png',
+                teks: 'nos, rafi ingin dan mau bergabung'
             },
             {
-                pembicara: 'selah',
+                pembicara: 'anos',
                 posisi: 'kanan',
                 gambarKiri: '../asset/gambar/sona.png',
-                gambarKanan: '../asset/gambar/5.png',
-                teks: 'ya sudah ada sih tapi liat dulu jadi atau ndaknya'
+                gambarKanan: '../asset/gambar/rafi1.png',
+                teks: 'ya kalau begitu kita akan menjalankan rencana yang lebih besar setelah ini'
             }
         ],
 
-        judulSelesai: 'Chapter 2 Selesai!',
-        deskripsiSelesai: 'rencana awal?'
+        judulSelesai: 'aliansi baru terjalin',
+        deskripsiSelesai: 'rafi telah bergabung ke organisasi bibd dan menjadi anggota baru yang memiliki kemmampuan development dan rancangan untuk sebuah server pusat'
     },
 
         {
