@@ -75,5 +75,331 @@
     <script src="../js/data-karakter.js"></script>
     <script src="../js/suara-game.js"></script>
     <script src="../js/profil.js"></script>
+
+        <!-- ========================================================= -->
+    <!-- FITUR KODE REDEEM (TOMBOL, POP-UP, CSS & JS INTERNAL)     -->
+    <!-- ========================================================= -->
+    <button type="button" id="btn-open-redeem" class="redeem-float-btn" title="Tukar Kode Hadiah">
+        🎁 Kode Redeem
+    </button>
+
+    <div id="redeem-modal-backdrop" class="redeem-backdrop" aria-hidden="true">
+        <div class="redeem-modal-box" role="dialog" aria-modal="true" aria-labelledby="redeem-modal-title">
+            <button type="button" id="btn-close-redeem" class="redeem-close-btn" title="Tutup">✕</button>
+            <div class="redeem-tag">HADIAH KHUSUS</div>
+            <h2 id="redeem-modal-title" class="redeem-title">Tukar Kode Redeem</h2>
+            <p class="redeem-desc">Masukkan kode rahasia untuk langsung mendapatkan tambahan Star ke akun lokalmu.</p>
+
+            <form id="form-redeem-code" class="redeem-form" autocomplete="off">
+                <input type="text" id="input-redeem-code" class="redeem-input" placeholder="Ketik kode di sini..." maxlength="24" required>
+                <button type="submit" class="redeem-submit-btn">Klaim Star</button>
+            </form>
+
+            <p id="redeem-feedback" class="redeem-feedback"></p>
+        </div>
+    </div>
+
+    <style>
+        .redeem-float-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 900;
+            padding: 11px 18px;
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.88);
+            color: #FDE047;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(8px);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .redeem-float-btn:hover {
+            transform: translateY(-2px);
+            border-color: #FACC15;
+            box-shadow: 0 14px 28px rgba(250, 204, 21, 0.22);
+        }
+
+        .redeem-float-btn:active {
+            transform: scale(0.97);
+        }
+
+        .redeem-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(2, 6, 23, 0.72);
+            backdrop-filter: blur(6px);
+        }
+
+        .redeem-backdrop.is-open {
+            display: flex;
+            animation: redeemFadeIn 0.18s ease-out;
+        }
+
+        .redeem-modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            padding: 26px 24px 22px;
+            border-radius: 20px;
+            background: linear-gradient(160deg, #0F172A 0%, #1E293B 100%);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+            color: #F8FAFC;
+            text-align: center;
+            animation: redeemPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .redeem-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .redeem-close-btn:hover {
+            background: rgba(239, 68, 68, 0.22);
+            color: #FCA5A5;
+        }
+
+        .redeem-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            margin-bottom: 10px;
+            border-radius: 999px;
+            background: rgba(250, 204, 21, 0.15);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            color: #FDE047;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+        }
+
+        .redeem-title {
+            margin: 0 0 6px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+        .redeem-desc {
+            margin: 0 0 18px;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            color: #94A3B8;
+        }
+
+        .redeem-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .redeem-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.32);
+            background: rgba(2, 6, 23, 0.55);
+            color: #F8FAFC;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.5px;
+            outline: none;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .redeem-input:focus {
+            border-color: #38BDF8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        .redeem-submit-btn {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
+            color: #0F172A;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .redeem-submit-btn:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .redeem-submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .redeem-feedback {
+            min-height: 20px;
+            margin: 12px 0 0;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .redeem-feedback.is-success {
+            color: #4ADE80;
+        }
+
+        .redeem-feedback.is-error {
+            color: #F87171;
+        }
+
+        @keyframes redeemFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes redeemPopIn {
+            from { opacity: 0; transform: scale(0.93) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+
+        <script>
+        (function () {
+            const DAFTAR_KODE_REDEEM = {
+                iqbaldev: 888,
+                maimdev: 888
+            };
+            const STORAGE_KEY_REDEEM = 'rts_redeemedCodes_v2';
+
+            const btnOpen = document.getElementById('btn-open-redeem');
+            const btnClose = document.getElementById('btn-close-redeem');
+            const backdrop = document.getElementById('redeem-modal-backdrop');
+            const form = document.getElementById('form-redeem-code');
+            const input = document.getElementById('input-redeem-code');
+            const feedback = document.getElementById('redeem-feedback');
+            const starBalanceEl = document.getElementById('profil-star-balance');
+
+            function ambilRiwayatRedeem() {
+                try {
+                    const mentah = localStorage.getItem(STORAGE_KEY_REDEEM);
+                    const hasil = mentah ? JSON.parse(mentah) : [];
+                    return Array.isArray(hasil) ? hasil : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function simpanRiwayatRedeem(list) {
+                try {
+                    localStorage.setItem(STORAGE_KEY_REDEEM, JSON.stringify(list));
+                } catch (e) {}
+            }
+
+            function bukaModal() {
+                feedback.textContent = '';
+                feedback.className = 'redeem-feedback';
+                input.value = '';
+                backdrop.classList.add('is-open');
+                backdrop.setAttribute('aria-hidden', 'false');
+                setTimeout(() => input.focus(), 60);
+            }
+
+            function tutupModal() {
+                backdrop.classList.remove('is-open');
+                backdrop.setAttribute('aria-hidden', 'true');
+            }
+
+            function prosesKlaimKode(e) {
+                if (e) e.preventDefault();
+                const kodeBersih = input.value.trim().toLowerCase();
+
+                if (!kodeBersih || !Object.prototype.hasOwnProperty.call(DAFTAR_KODE_REDEEM, kodeBersih)) {
+                    feedback.textContent = 'Kode tidak valid atau salah ketik.';
+                    feedback.className = 'redeem-feedback is-error';
+                    return;
+                }
+
+                const sudahDipakai = ambilRiwayatRedeem();
+                if (sudahDipakai.includes(kodeBersih)) {
+                    feedback.textContent = 'Kode ini sudah pernah diklaim sebelumnya.';
+                    feedback.className = 'redeem-feedback is-error';
+                    return;
+                }
+
+                const hadiahStar = DAFTAR_KODE_REDEEM[kodeBersih];
+                let totalBaru = 0;
+
+                if (typeof tambahStar === 'function') {
+                    totalBaru = tambahStar(hadiahStar);
+                } else {
+                    const lama = parseInt(localStorage.getItem('rts_starBalance') || '0', 10) || 0;
+                    totalBaru = lama + hadiahStar;
+                    localStorage.setItem('rts_starBalance', String(totalBaru));
+                }
+
+                localStorage.setItem('starBalance', String(totalBaru));
+
+                sudahDipakai.push(kodeBersih);
+                simpanRiwayatRedeem(sudahDipakai);
+
+                if (starBalanceEl) {
+                    starBalanceEl.textContent = `${Number(totalBaru).toLocaleString('id-ID')} ★`;
+                }
+
+                if (typeof putarSfx === 'function') {
+                    putarSfx('sfxStar');
+                }
+
+                feedback.textContent = `Berhasil! +${hadiahStar} ★ (Total: ${Number(totalBaru).toLocaleString('id-ID')} ★)`;
+                feedback.className = 'redeem-feedback is-success';
+                input.value = '';
+            }
+
+            btnOpen.addEventListener('click', bukaModal);
+            btnClose.addEventListener('click', tutupModal);
+
+            if (form) {
+                form.addEventListener('submit', prosesKlaimKode);
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.addEventListener('click', prosesKlaimKode);
+                }
+            }
+
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) tutupModal();
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+                    tutupModal();
+                }
+            });
+        })();
+    </script>
+
 </body>
 </html>
