@@ -109,14 +109,14 @@ const DAFTAR_CHAPTER = [
                 teks: 'ya kemana lagi kalau ga ke selah.'
             },
             {
-                pembicara: 'maim',
+                pembicara: 'anos',
                 posisi: 'kiri',
                 gambarKiri: '../asset/gambar/sona.png',
                 gambarKanan: '../asset/gambar/maim-idle.png',
                 teks: 'lagian ga mendung juga ayo'
             },
             {
-                pembicara: 'Adli',
+                pembicara: 'maim',
                 posisi: 'kanan',
                 gambarKiri: '../asset/gambar/sona.png',
                 gambarKanan: '../asset/gambar/maim-idle.png',
